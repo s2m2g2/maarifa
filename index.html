@@ -184,10 +184,10 @@ aside .badge{background:#ef4444;color:#fff;min-width:22px;text-align:center}
 </head>
 <body>
 <div id="app"><div class="sk" style="height:64px;border-radius:0"></div><div class="sk" style="height:56vh;margin:20px;border-radius:22px"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script>
 /* ===== الإعدادات: خلّي الحقلين فارغين = وضع تجريبي (بيانات محلية). للربط مع Supabase حط الـ URL والمفتاح العام (publishable/anon) فقط — لا تحط مفتاح secret أبداً بالصفحة ===== */
-const CFG={URL:'',KEY:''};
+const CFG={URL:'https://uzwyulyxbvbntdcdhefn.supabase.co',KEY:'sb_publishable_mgGlJ9-9CRT2KeC7xJodWw_DllWIbN4'};
 const DEMO=!CFG.URL;
 const sb=DEMO?null:supabase.createClient(CFG.URL,CFG.KEY);
 
