@@ -174,6 +174,16 @@ input,select,textarea,.mb{background:var(--c)}
 .lp-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:25;text-decoration:none}
 aside .badge{background:#ef4444;color:#fff;min-width:22px;text-align:center}
 
+/* v6 */
+.chat{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.ch-h{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--b)}
+.ch-b{padding:14px;display:flex;flex-direction:column;gap:8px;height:min(56dvh,520px);overflow:auto;background:color-mix(in srgb,var(--p) 4%,var(--bg))}
+.bb{max-width:80%;align-self:flex-start;background:var(--c);border:1px solid var(--b);border-radius:16px 16px 16px 4px;padding:8px 12px}
+.bb.me{align-self:flex-end;background:var(--p);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
+.bb p{margin:0;white-space:pre-wrap;word-break:break-word}.bb small{opacity:.65;font-size:11px;display:block;margin-top:2px}
+.ch-i{display:flex;gap:8px;padding:10px;border-top:1px solid var(--b);align-items:flex-end}
+.ch-i textarea{flex:1;min-height:44px;max-height:120px;resize:none}
+.bn a{position:relative}.bn a .bdg{top:2px;inset-inline-end:calc(50% - 30px)}
 /* v5 */
 @media(max-width:600px){.tb .tl{display:none}}
 .tl{display:inline-flex}
@@ -393,7 +403,8 @@ hello:['أهلاً','Welcome'],theme:['المظهر','Theme'],today:['دروس �
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsd=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let lang=lsg('lang')||'ar';
 const t=k=>(T[k]||[k,k])[lang==='ar'?0:1];
-Object.assign(T,{pay_now:['ادفع الآن بالبطاقة','Pay now by card'],pay_amt:['المبلغ','Amount'],pay_go:['متابعة للدفع','Continue to pay'],pay_demo:['وضع التجربة: سيُسجَّل الدفع مباشرة.','Demo mode: payment is recorded instantly.'],pay_checking:['نتحقق من الدفع… ستظهر الدفعة خلال لحظات.','Checking payment… it will appear shortly.'],pay_on:['تفعيل الدفع الإلكتروني (QiCard)','Enable online payment (QiCard)'],pay_hint:['فعّله فقط بعد إعداد حساب التاجر في Supabase.','Enable only after merchant setup in Supabase.'],online:['عاد الاتصال','Back online'],e_announcements:['الإعلانات','Announcements'],f_subject:['العنوان','Title'],f_body:['النص','Message'],f_audience:['موجّه إلى','Audience'],o_all:['الجميع','Everyone'],o_teachers:['المدرسون فقط','Teachers only'],o_students:['الطلاب فقط','Students only'],ann_none:['لا توجد إعلانات','No announcements'],ann_new:['إعلان جديد','New announcement'],ann_mng:['إدارة الإعلانات','Manage'],ann_last:['آخر إعلان','Latest announcement'],reset_pw:['إعادة تعيين كلمة المرور','Reset password'],new_pw:['كلمة المرور الجديدة','New password'],pw_note:['أعطِ كلمة المرور الجديدة للمستخدم، وسيدخل بها فوراً.','Give the new password to the user; it works immediately.'],pw_done:['تم تغيير كلمة المرور','Password changed'],no_self:['لا يمكن حذف حسابك الحالي','You cannot delete your own account'],perms:['الصلاحيات','Permissions'],pv:['عرض','View'],pa:['إضافة','Add'],pe:['تعديل','Edit'],pd:['حذف','Delete'],perm_hint:['حدّد ما يسمح به لكل دور داخل كل قسم. تُطبَّق من قاعدة البيانات نفسها.','What each role may do in each section. Enforced by the database itself.'],acct:['حسابي','My account'],signout_c:['اضغط مرة أخرى لتأكيد الخروج','Tap again to confirm'],use_email:['الدخول بالبريد الإلكتروني','Sign in with email'],use_phone:['الدخول برقم الهاتف','Sign in with phone'],email_l:['البريد الإلكتروني','Email'],offline:['لا يوجد اتصال بالإنترنت','You are offline'],online:['عاد الاتصال','Back online'],phone_bad:['أدخل رقم هاتف صحيحاً (07XXXXXXXXX)','Enter a valid phone number (07XXXXXXXXX)'],view_all:['كل المعلومات','Full profile'],labels:['أسماء الأقسام','Section names'],lbl_hint:['اترك الحقل فارغاً لاستعمال الاسم الافتراضي','Leave empty to use the default name'],n_enrollments:['التسجيلات','Enrollments'],logging:['جارٍ الدخول…','Signing in…']});
+Object.assign(T,{e_messages:['الرسائل','Messages'],msg_none:['ابدأ المحادثة بإرسال رسالة','Start the conversation'],msg_ph:['اكتب رسالتك…','Type a message…'],msg_new:['رسالة جديدة','New message'],msg_empty:['لا توجد محادثات بعد','No conversations yet'],msg_to:['اختر الشخص','Choose a contact'],
+approve:['قبول وإنشاء حساب','Approve & create account'],reject:['رفض','Reject'],mk_acct:['حساب الدخول','Login account'],mk_new:['إنشاء حساب دخول','Create login'],acct_made:['تم إنشاء الحساب','Account created'],login_phone:['رقم الدخول','Login number'],pw_saved:['كلمة المرور المحفوظة','Saved password'],pw_unknown:['غير محفوظة — غيّرها لتظهر هنا','Not stored — change it to show here'],copy:['نسخ','Copy'],copied:['تم النسخ','Copied'],send_wa:['إرسال عبر واتساب','Send via WhatsApp'],set_pw:['تعيين كلمة المرور','Set password'],my_pw:['تغيير كلمة مروري','Change my password'],fn_missing:['دالة admin-users غير منشورة على Supabase','admin-users function is not deployed'],lead_gr:['تسجيله بمجموعة (اختياري)','Enroll in group (optional)'],pay_now:['ادفع الآن بالبطاقة','Pay now by card'],pay_amt:['المبلغ','Amount'],pay_go:['متابعة للدفع','Continue to pay'],pay_demo:['وضع التجربة: سيُسجَّل الدفع مباشرة.','Demo mode: payment is recorded instantly.'],pay_checking:['نتحقق من الدفع… ستظهر الدفعة خلال لحظات.','Checking payment… it will appear shortly.'],pay_on:['تفعيل الدفع الإلكتروني (QiCard)','Enable online payment (QiCard)'],pay_hint:['فعّله فقط بعد إعداد حساب التاجر في Supabase.','Enable only after merchant setup in Supabase.'],online:['عاد الاتصال','Back online'],e_announcements:['الإعلانات','Announcements'],f_subject:['العنوان','Title'],f_body:['النص','Message'],f_audience:['موجّه إلى','Audience'],o_all:['الجميع','Everyone'],o_teachers:['المدرسون فقط','Teachers only'],o_students:['الطلاب فقط','Students only'],ann_none:['لا توجد إعلانات','No announcements'],ann_new:['إعلان جديد','New announcement'],ann_mng:['إدارة الإعلانات','Manage'],ann_last:['آخر إعلان','Latest announcement'],reset_pw:['إعادة تعيين كلمة المرور','Reset password'],new_pw:['كلمة المرور الجديدة','New password'],pw_note:['أعطِ كلمة المرور الجديدة للمستخدم، وسيدخل بها فوراً.','Give the new password to the user; it works immediately.'],pw_done:['تم تغيير كلمة المرور','Password changed'],no_self:['لا يمكن حذف حسابك الحالي','You cannot delete your own account'],perms:['الصلاحيات','Permissions'],pv:['عرض','View'],pa:['إضافة','Add'],pe:['تعديل','Edit'],pd:['حذف','Delete'],perm_hint:['حدّد ما يسمح به لكل دور داخل كل قسم. تُطبَّق من قاعدة البيانات نفسها.','What each role may do in each section. Enforced by the database itself.'],acct:['حسابي','My account'],signout_c:['اضغط مرة أخرى لتأكيد الخروج','Tap again to confirm'],use_email:['الدخول بالبريد الإلكتروني','Sign in with email'],use_phone:['الدخول برقم الهاتف','Sign in with phone'],email_l:['البريد الإلكتروني','Email'],offline:['لا يوجد اتصال بالإنترنت','You are offline'],online:['عاد الاتصال','Back online'],phone_bad:['أدخل رقم هاتف صحيحاً (07XXXXXXXXX)','Enter a valid phone number (07XXXXXXXXX)'],view_all:['كل المعلومات','Full profile'],labels:['أسماء الأقسام','Section names'],lbl_hint:['اترك الحقل فارغاً لاستعمال الاسم الافتراضي','Leave empty to use the default name'],n_enrollments:['التسجيلات','Enrollments'],logging:['جارٍ الدخول…','Signing in…']});
 
 /* ===== أدوات ===== */
 const $=s=>document.querySelector(s);
@@ -406,7 +417,7 @@ const card=h=>`<div class="card">${h}</div>`;
 function toast(m,err){const d=document.createElement('div');d.className='toast'+(err?' err':'');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 
 /* ===== المخطط ===== */
-const TABLES=['announcements','perms','students','teachers','courses','groups','enrollments','payments','grades','teacher_pay','expenses','attendance','profiles','leads'];
+const TABLES=['announcements','perms','messages','credentials','students','teachers','courses','groups','enrollments','payments','grades','teacher_pay','expenses','attendance','profiles','leads'];
 const E={
 students:[['name','text',1],['phone'],['notes','area']],
 teachers:[['name','text',1],['phone'],['specialty'],['notes','area']],
@@ -425,12 +436,12 @@ const fields=tb=>[...E[tb].map(F),...((ST.extra||{})[tb]||[]).map(x=>({k:'x_'+x.
 const flabel=f=>f.x?(lang==='ar'?f.lbl.ar:f.lbl.en):t('f_'+f.k);
 const val=(r,f)=>f.x?(r.extra||{})[f.k.slice(2)]:r[f.k];
 const MONEY=['amount','price','salary','discount'];
-const NAVI={dashboard:'home',announcements:'bell',leads:'inbox',students:'users',teachers:'teacher',courses:'book',groups:'layers',enrollments:'userplus',attendance:'check',payments:'wallet',grades:'award',expenses:'receipt',reports:'chart',site:'globe',profiles:'shield',settings:'sliders',portal:'home'};
-const ACC={dashboard:'#0f766e',announcements:'#ef4444',leads:'#f59e0b',students:'#3b82f6',teachers:'#8b5cf6',courses:'#ec4899',groups:'#06b6d4',enrollments:'#a855f7',attendance:'#22c55e',payments:'#10b981',grades:'#f97316',expenses:'#ef4444',reports:'#6366f1',site:'#14b8a6',profiles:'#64748b',settings:'#64748b',portal:'#0f766e'};
+const NAVI={dashboard:'home',announcements:'bell',messages:'msg',leads:'inbox',students:'users',teachers:'teacher',courses:'book',groups:'layers',enrollments:'userplus',attendance:'check',payments:'wallet',grades:'award',expenses:'receipt',reports:'chart',site:'globe',profiles:'shield',settings:'sliders',portal:'home'};
+const ACC={dashboard:'#0f766e',announcements:'#ef4444',messages:'#0ea5e9',leads:'#f59e0b',students:'#3b82f6',teachers:'#8b5cf6',courses:'#ec4899',groups:'#06b6d4',enrollments:'#a855f7',attendance:'#22c55e',payments:'#10b981',grades:'#f97316',expenses:'#ef4444',reports:'#6366f1',site:'#14b8a6',profiles:'#64748b',settings:'#64748b',portal:'#0f766e'};
 const ROLE_PAGES={
-admin:['dashboard','announcements','leads','students','teachers','courses','groups','enrollments','attendance','payments','grades','expenses','reports','site','profiles','settings'],
-teacher:['dashboard','groups','attendance','grades'],
-student:['portal','groups','grades','payments']};
+admin:['dashboard','announcements','messages','leads','students','teachers','courses','groups','enrollments','attendance','payments','grades','expenses','reports','site','profiles','settings'],
+teacher:['dashboard','groups','attendance','grades','messages'],
+student:['portal','groups','grades','payments','messages']};
 const navLabel=p=>{const l=(ST.labels||{})[p],v=l&&(lang==='ar'?l.ar:l.en);return v||t(T['e_'+p]?'e_'+p:'n_'+p)};
 
 /* ===== الحالة ===== */
@@ -515,6 +526,7 @@ async function enter(p){
  try{if(!DEMO)localStorage.setItem('maarifa_prof',JSON.stringify(p))}catch(e){}
  S.user=p;S.view='app';$('#app').innerHTML=SKEL;await api.loadSettings();await api.loadPub();
  await Promise.all(TABLES.map(tb=>api.load(tb).catch(()=>{DB[tb]=[]})));
+ try{await loadContacts()}catch(e){}
  S.page=visPages()[0];history.replaceState({v:'app',p:S.page,i:0},'');render();
  if(/[?&]paid=1/.test(location.search)){history.replaceState(history.state,'',location.pathname);setTimeout(()=>{if(S.user){toast(t('pay_checking'));[4000,10000].forEach(d=>setTimeout(()=>api.load('payments').then(()=>{if(S.view==='app')rerender()}).catch(()=>{}),d))}},1500)}
 }
@@ -619,15 +631,15 @@ const DAYS=[['الأحد','Sun'],['الاثنين','الإثنين','Mon'],['ا�
 
 /* ===== التنقل والرجوع (history) ===== */
 const hi=()=>(history.state&&history.state.i)||0;
-function push(v,p){S.view=v;if(p)S.page=p;history.pushState({v,p:S.page,pv:(v==='landing'&&S.user)?1:0,i:hi()+1},'');render();scrollTo(0,0)}
+function push(v,p){S.view=v;if(p)S.page=p;S.chat=null;history.pushState({v,p:S.page,pv:(v==='landing'&&S.user)?1:0,i:hi()+1},'');render();scrollTo(0,0)}
 function applyState(st){
  st=st||{v:S.user?'app':'landing',i:0};
  if(S.user){
   if(st.v==='login')st={v:'app',p:visPages()[0],i:0};
   if(st.v==='landing'&&!st.pv){st={v:'app',p:visPages()[0],i:0};history.replaceState(st,'')}
  }else if(st.v!=='login')st={v:'landing',i:0};
- S.view=st.v;if(st.p)S.page=st.p;
- render();scrollTo(0,0);
+ S.view=st.v;if(st.p)S.page=st.p;S.chat=st.c||null;
+ render();scrollTo(0,0);if(S.chat&&S.user)A.markRead(S.chat);
 }
 const rmModal=()=>{const m=$('#md');if(m)m.remove()};
 addEventListener('popstate',e=>{
@@ -635,7 +647,7 @@ addEventListener('popstate',e=>{
  if(S.mh||$('#md')){S.mh=false;rmModal();return}
  A.drawer(0);applyState(e.state);
 });
-A.go=p=>{A.drawer(0);if(S.view==='app'&&p===S.page){scrollTo({top:0,behavior:'smooth'});return}push('app',p)};
+A.go=p=>{A.drawer(0);if(S.view==='app'&&p===S.page){if(S.chat){A.back();return}scrollTo({top:0,behavior:'smooth'});return}push('app',p)};
 A.back=()=>{if(hi()>0)history.back();else{S.view=S.user?'app':'landing';history.replaceState({v:S.view,p:S.page,i:0},'');render();scrollTo(0,0)}};
 A.home=()=>{if(S.view==='app'&&S.user)A.go(visPages()[0])};
 A.top=()=>scrollTo({top:0,behavior:'smooth'});
@@ -649,6 +661,7 @@ A.mailMode=()=>{const i=$('#le'),l=$('#lel'),b=$('#lmm');if(!i)return;const m=i.
 A.acct=()=>{const u=S.user;modal(`<div style="text-align:center;padding:6px 0 14px"><div class="av2">${esc(uini(u.name))}</div><h3 style="margin:10px 0 2px">${esc(u.name||'')}</h3><p style="color:var(--m);margin:0">${t('o_'+u.role)}${u.email?` · <span dir="ltr">${esc(u.email)}</span>`:''}</p></div>
  <div class="row nw" style="margin-bottom:8px"><button class="btn s" style="flex:1" onclick="A.close();A.theme()">${themeIc()} ${t('theme')}</button><button class="btn s" style="flex:1" onclick="A.close();A.lang()">${lang==='ar'?'English':'العربية'}</button></div>
  ${u.role==='admin'?`<button class="btn s" style="width:100%;margin-bottom:8px" onclick="A.close();A.viewSite()">${I('globe')} ${t('view_site')}</button>`:''}
+ <button class="btn s" style="width:100%;margin-bottom:8px" onclick="A.myPw()">${I('key')} ${t('my_pw')}</button>
  <button class="btn s" style="width:100%;margin-bottom:22px" onclick="A.close()">${t('cancel')}</button>
  <div style="border-top:1px solid var(--b);padding-top:14px"><button class="btn xo" id="xo" onclick="A.xo()">${I('logout')} ${t('signout')}</button></div>`)};
 A.xo=()=>{const b=$('#xo');if(!b)return;if(b.dataset.s){rmModal();S.mh=false;logout();return}b.dataset.s=1;b.classList.add('arm');b.textContent=t('signout_c');
@@ -665,7 +678,7 @@ document.addEventListener('click',e=>{const l=$('#lpl');if(l&&l.classList.contai
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#md'))A.close();else{A.drawer(0);const l=$('#lpl');if(l)l.classList.remove('open')}});
 
 /* ===== العرض الرئيسي ===== */
-function afterRender(){document.querySelectorAll('#pg [data-count]').forEach(countUp)}
+function afterRender(){const cb=document.getElementById('chb');if(cb)cb.scrollTop=cb.scrollHeight;document.querySelectorAll('#pg [data-count]').forEach(countUp)}
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.documentElement.style.setProperty('--p',ST.color||DEF.color);
@@ -685,7 +698,7 @@ function render(){
   ${DEMO?`<p style="color:var(--m);font-size:12px">${t('demo_hint')}</p>`:''}</div></div>`;init3d();return}
  const r=S.user.role,pages=visPages();if(!pages.includes(S.page))S.page=pages[0];
  const home=pages[0],inner=S.page!==home,adm=r==='admin',nl=newLeads();
- const item=p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span>${p==='leads'&&nl?`<b class="nb">${nl}</b>`:''}</a>`;
+ const item=p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span>${p==='leads'&&nl?`<b class="nb">${nl}</b>`:''}${p==='messages'?`<b class="nb mbd" style="${unreadMsgs()?'':'display:none'}">${unreadMsgs()}</b>`:''}</a>`;
  const tools=`<span class="tl"><button class="ib2" onclick="A.theme()" aria-label="theme">${themeIc()}</button><button class="ib2 tx" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button></span>`;
  const bar=`<header class="tb"><div class="row nw">
   ${adm?`<button class="ib2 mnb" onclick="A.drawer()" aria-label="menu">${I('menu')}</button>`:''}
@@ -695,7 +708,7 @@ function render(){
   <button class="ib2 bl" onclick="A.bell()" aria-label="${t('e_announcements')}">${bellIn()}</button><button class="ib2 av" onclick="A.acct()" title="${t('acct')}" aria-label="${t('acct')}">${esc(uini(S.user.name))}</button></div></header>`;
  const side=adm?`<aside id="sd"><div class="sh" onclick="A.home()"><i>${I('grad')}</i><b>${esc(iname())}</b></div><nav>${pages.map(item).join('')}</nav>
   <div class="sf"><div class="sfr"><button onclick="A.theme()" title="${t('theme')}" aria-label="${t('theme')}">${themeIc()}</button><button onclick="A.lang()" title="Language" aria-label="Language"><b class="tx">${lang==='ar'?'EN':'ع'}</b></button><button onclick="A.viewSite()" title="${t('view_site')}" aria-label="${t('view_site')}">${I('globe')}</button></div><button class="acb" onclick="A.acct()"><b class="av3">${esc(uini(S.user.name))}</b><span>${esc(S.user.name||'')}</span></button></div></aside><div class="ov" onclick="A.drawer(0)"></div>`:'';
- const bn=adm?'':`<nav class="bn">${pages.map(p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span></a>`).join('')}</nav>`;
+ const bn=adm?'':`<nav class="bn">${pages.map(p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span>${p==='messages'?`<b class="bdg mbd" style="${unreadMsgs()?'':'display:none'}">${unreadMsgs()}</b>`:''}</a>`).join('')}</nav>`;
  app.innerHTML=`<div class="shell ${adm?'adm':'usr'}">${side}<div class="mw">${bar}<main>
   ${isIOS&&!lsg('iosx')?`<div class="card row" style="justify-content:space-between"><span>${t('ios_hint')}</span><button class="ib" onclick="lss('iosx',1);this.parentNode.remove()">${I('x')}</button></div>`:''}
   <div id="pg" class="stg">${pageHTML()}</div></main></div>${bn}</div>`;
@@ -716,7 +729,41 @@ A.payGo=async()=>{const b=bal(S.user.student_id),amt=Math.round(+$('#pa').value)
   if(!data||!data.url)throw new Error((data&&data.error)||'error');
   location.href=data.url;
  }catch(e){bt.disabled=false;toast(e.message||String(e),1)}};
-const P={payments:()=>S.user.role==='student'?payCard()+listView('payments'):listView('payments'),dashboard:()=>S.user.role==='teacher'?dashT():pgDash(),attendance:pgAtt,reports:pgRep,settings:pgSet,portal:pgPortal,site:pgSite};
+let CT=[];
+async function loadContacts(){
+ if(DEMO){const u=S.user,P2=DB.profiles||[];CT=P2.filter(p=>p.id!==u.id&&(u.role==='admin'||p.role==='admin'||(u.role==='teacher'&&p.role==='student'&&scope('students').some(s=>s.id===p.student_id))||(u.role==='student'&&p.role==='teacher'&&scope('groups').some(g=>g.teacher_id===p.teacher_id)))).map(p=>({id:p.id,name:p.name,role:p.role}))}
+ else{const {data}=await sb.rpc('my_contacts');CT=data||[]}
+}
+const cname=id=>(CT.find(c=>c.id===id)||(DB.profiles||[]).find(c=>c.id===id)||{}).name||'—';
+const crole=id=>(CT.find(c=>c.id===id)||{}).role;
+const unreadMsgs=()=>(DB.messages||[]).filter(m=>m.to_id===S.user.id&&!m.read).length;
+const tm=d=>d?new Date(d).toLocaleTimeString(lang==='ar'?'ar-IQ-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit'}):'';
+const msgUp=()=>{const n=unreadMsgs();document.querySelectorAll('.mbd').forEach(b=>{b.textContent=n>9?'9+':n;b.style.display=n?'':'none'})};
+function pgMsg(){
+ const me=S.user.id,M=DB.messages||[];
+ if(S.chat){
+  const L=M.filter(m=>(m.from_id===me&&m.to_id===S.chat)||(m.from_id===S.chat&&m.to_id===me)).sort((a,b)=>(a.created_at||'').localeCompare(b.created_at||''));
+  return `<div class="card chat"><div class="ch-h"><button class="ib" onclick="A.back()" aria-label="back">${I('arrow','ic-back')}</button><b class="av3">${esc(uini(cname(S.chat)))}</b><div><b>${esc(cname(S.chat))}</b><small style="display:block;color:var(--m)">${crole(S.chat)?t('o_'+crole(S.chat)):''}</small></div></div>
+  <div class="ch-b" id="chb">${L.map(m=>`<div class="bb ${m.from_id===me?'me':''}"><p>${esc(m.body)}</p><small>${tm(m.created_at)}</small></div>`).join('')||`<p style="text-align:center;color:var(--m)">${t('msg_none')}</p>`}</div>
+  <div class="ch-i"><textarea id="mi" rows="1" dir="auto" maxlength="2000" placeholder="${t('msg_ph')}" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&innerWidth>800){event.preventDefault();A.send()}"></textarea><button class="btn" onclick="A.send()" aria-label="send">${I('msg')}</button></div></div>`;
+ }
+ const th={};M.forEach(m=>{const o=m.from_id===me?m.to_id:m.from_id;const x=th[o]=th[o]||{o,last:m,un:0};if((m.created_at||'')>(x.last.created_at||''))x.last=m;if(m.to_id===me&&!m.read)x.un++});
+ const L=Object.values(th).sort((a,b)=>(b.last.created_at||'').localeCompare(a.last.created_at||''));
+ return `<div class="top" style="margin-bottom:12px"><span></span><button class="btn" onclick="A.newMsg()">${I('plus')} ${t('msg_new')}</button></div>`+
+ (L.map(x=>`<div class="card row th" style="flex-wrap:nowrap;cursor:pointer;gap:12px" onclick="A.openChat('${x.o}')"><b class="av3" style="width:42px;height:42px;font-size:18px">${esc(uini(cname(x.o)))}</b><div style="flex:1;min-width:0"><b>${esc(cname(x.o))}</b><small style="display:block;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.last.from_id===me?'↩ ':''}${esc(x.last.body)}</small></div><div style="text-align:end"><small style="color:var(--m)">${tm(x.last.created_at)}</small>${x.un?`<b class="bdg" style="position:static;margin-top:4px">${x.un}</b>`:''}</div></div>`).join('')||card(`<p style="text-align:center;color:var(--m)">${t('msg_empty')}</p>`));
+}
+A.newMsg=async()=>{try{await loadContacts()}catch(e){}
+ modal(`<h3>${t('msg_new')}</h3><p style="color:var(--m);margin:4px 0 12px">${t('msg_to')}</p>${CT.map(c=>`<div class="gc" style="cursor:pointer" onclick="A.openChat('${c.id}')"><div class="row nw"><b class="av3">${esc(uini(c.name))}</b><div><b>${esc(c.name||'')}</b><small>${t('o_'+c.role)}</small></div></div></div>`).join('')||`<p style="color:var(--m)">${t('no_data')}</p>`}`)};
+A.openChat=id=>{rmModal();if(S.mh){S.mh=false;S.skip=1;history.back()}
+ setTimeout(()=>{S.chat=id;history.pushState({v:'app',p:'messages',c:id,i:hi()+1},'');S.view='app';S.page='messages';render();scrollTo(0,0);A.markRead(id)},S.skip?60:0)};
+A.markRead=async id=>{const me=S.user.id,un=(DB.messages||[]).filter(m=>m.from_id===id&&m.to_id===me&&!m.read);if(!un.length)return;
+ try{if(DEMO){un.forEach(m=>{const d=demo.messages.find(x=>x.id===m.id);if(d)d.read=true});LS.set(demo)}else await sb.from('messages').update({read:true}).eq('from_id',id).eq('to_id',me).eq('read',false);
+  await api.load('messages');msgUp()}catch(e){}};
+A.send=async()=>{const el=$('#mi'),v=el&&el.value.trim();if(!v||!S.chat)return;el.value='';
+ try{await api.save('messages',{id:uid(),from_id:S.user.id,to_id:S.chat,body:v.slice(0,2000),read:false});rerender();const c=$('#chb');if(c)c.scrollTop=c.scrollHeight;$('#mi')&&$('#mi').focus()}catch(e){el.value=v;toast(e.message||String(e),1)}};
+setInterval(async()=>{if(!S.user||DEMO||document.hidden)return;const n0=(DB.messages||[]).length;try{await api.load('messages')}catch(e){return}
+ msgUp();if(S.page==='messages'&&S.view==='app'&&(DB.messages||[]).length!==n0&&!$('#md')){const v=$('#mi')&&$('#mi').value;rerender();if(v&&$('#mi'))$('#mi').value=v;if(S.chat)A.markRead(S.chat)}},12000);
+const P={messages:pgMsg,payments:()=>S.user.role==='student'?payCard()+listView('payments'):listView('payments'),dashboard:()=>S.user.role==='teacher'?dashT():pgDash(),attendance:pgAtt,reports:pgRep,settings:pgSet,portal:pgPortal,site:pgSite};
 const pageHTML=()=>P[S.page]?P[S.page]():listView(S.page);
 const rerender=()=>{$('#pg').innerHTML=pageHTML();afterRender()};
 
@@ -741,9 +788,10 @@ function listView(tb){
   tb==='payments'?`<button class="ib" title="${t('receipt')}" onclick="A.receipt('${r.id}')">${I('print')}</button>`:'',
   tb==='students'&&u.role==='admin'?`<button class="ib" title="${t('view_all')}" onclick="A.stu('${r.id}')">${I('eye')}</button>`:'',
   tb==='students'&&u.role==='admin'?`<button class="ib" title="${t('enroll')}" onclick="A.enr('${r.id}')">${I('userplus')}</button>`:'',
-  tb==='leads'?`<button class="ib" title="${t('whatsapp')}" onclick="A.leadWa('${r.id}')">${I('msg')}</button>${r.status!=='enrolled'?`<button class="ib" title="${t('to_student')}" onclick="A.lead2s('${r.id}')">${I('userplus')}</button>`:''}`:'',
+  tb==='leads'?`<button class="ib" title="${t('whatsapp')}" onclick="A.leadWa('${r.id}')">${I('msg')}</button>${r.status==='new'||r.status==='contacted'?`<button class="ib" title="${t('approve')}" onclick="A.approve('${r.id}')">${I('userplus')}</button><button class="ib dl" title="${t('reject')}" onclick="A.leadSet('${r.id}','rejected')">${I('x')}</button>`:''}`:'',
   tb==='groups'&&u.role==='teacher'?`<button class="ib" title="${t('go_att')}" onclick="S.ag='${r.id}';A.go('attendance')">${I('check')}</button>`:'',
-  tb==='profiles'&&u.role==='admin'?`<button class="ib" title="${t('reset_pw')}" aria-label="${t('reset_pw')}" onclick="A.resetPw('${r.id}')">${I('key')}</button>`:'',
+  tb==='profiles'&&u.role==='admin'?`<button class="ib" title="${t('mk_acct')}" aria-label="${t('mk_acct')}" onclick="A.credView('${r.id}')">${I('key')}</button>`:'',
+  (tb==='students'||tb==='teachers')&&u.role==='admin'?`<button class="ib" title="${t('mk_acct')}" aria-label="${t('mk_acct')}" onclick="A.mkAcct('${tb}','${r.id}')">${I('key')}</button>`:'',
   ce?`<button class="ib" aria-label="${t('edit')}" onclick="A.form('${tb}','${r.id}')">${I('edit')}</button>`:'',cd?`<button class="ib dl" aria-label="${t('delete')}" onclick="A.del('${tb}','${r.id}')">${I('trash')}</button>`:''].join('');
  const body=rows.map(r=>`<tr>${cols.map(f=>`<td>${cell(f,r)}</td>`).join('')}${xcs.map(x=>`<td>${esc(x[1](r))}</td>`).join('')}<td class="ac">${act(r)}</td></tr>`).join('');
  return card(`<div class="top"><input dir="auto" style="max-width:260px" placeholder="${t('search')}" oninput="A.filter(this.value)">${ca?`<button class="btn" onclick="A.form('${tb}')">${I('plus')} ${t('add')}</button>`:''}</div>
@@ -828,10 +876,11 @@ A.save=async(tb,id)=>{
      const c=supabase.createClient(CFG.URL,CFG.KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
      const {data,error}=await c.auth.signUp({email:loginEm(row.email),password:row.password});
      if(error)return toast(error.message,1);nid=data.user.id}
-    row.id=nid;delete row.password;
+    row.id=nid;S._cp=row.password;delete row.password;
    }
   }
-  await api.save(tb,row);if(PUBT.includes(tb))snap();lsd('draft_'+tb+'_'+(id||'new'));A.close();toast(t('saved'));rerender();
+  await api.save(tb,row);if(tb==='profiles'&&S._cp){await api.save('credentials',{id:row.id,pw:S._cp});S._cp=null}
+  if(PUBT.includes(tb))snap();lsd('draft_'+tb+'_'+(id||'new'));A.close();toast(t('saved'));rerender();
  }catch(e){toast(e.message||String(e),1)}
 };
 A.del=async(tb,id)=>{
@@ -1182,6 +1231,62 @@ A.fn=async body=>{
  if(error){let m=error.message,st=error.context&&error.context.status;try{const j=await error.context.json();m=j.error||m}catch(e){}const x=new Error(m);x.status=st;throw x}
  if(data&&data.error)throw new Error(data.error);return data;
 };
+const CRED=id=>((DB.credentials||[]).find(c=>c.id===id)||{}).pw;
+async function mkUser({name,phone,pw,role,student_id,teacher_id}){
+ phone=nph(phone);if(!/^07\d{9}$/.test(phone))throw new Error(t('phone_bad'));
+ if(!pw||pw.length<6)throw new Error(t('pw_short'));
+ let id;
+ if(DEMO){id=uid();await api.save('profiles',{id,name,email:phone,password:pw,role,student_id:student_id||null,teacher_id:teacher_id||null})}
+ else{
+  try{id=(await A.fn({action:'create',email:loginEm(phone),password:pw})).id}catch(e){if(e.status===404)throw new Error(t('fn_missing'));throw e}
+  await api.save('profiles',{id,name,email:phone,role,student_id:student_id||null,teacher_id:teacher_id||null,extra:{}});
+ }
+ await api.save('credentials',{id,pw});
+ return {id,phone,pw};
+}
+const waLink=(phone,name,pw)=>{let n=nph(phone);if(n.startsWith('0'))n='964'+n.slice(1);const url=location.origin+location.pathname;
+ return 'https://wa.me/'+n+'?text='+encodeURIComponent((lang==='ar'?`مرحباً ${name}، حسابك في ${iname()}:\nرقم الدخول: ${nph(phone)}\nكلمة المرور: ${pw}\nالرابط: ${url}`:`Hello ${name}, your ${iname()} account:\nLogin: ${nph(phone)}\nPassword: ${pw}\nLink: ${url}`))};
+A.cp=txt=>{try{navigator.clipboard.writeText(txt);toast(t('copied'))}catch(e){}};
+function credShow(name,phone,pw,title){
+ modal(`<div style="text-align:center"><div style="font-size:44px">✅</div><h3>${title||t('acct_made')}</h3><p style="color:var(--m);margin:4px 0 14px">${esc(name)}</p></div>
+ <div class="an"><small>${t('login_phone')}</small><b dir="ltr" style="display:block;font-size:18px">${esc(nph(phone))}</b></div>
+ <div class="an"><small>${t('password')}</small><b dir="ltr" style="display:block;font-size:20px;letter-spacing:1px">${esc(pw)}</b></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn s" onclick="A.cp('${esc(nph(phone))}  ${esc(pw)}')">${t('copy')}</button><a class="btn" target="_blank" rel="noopener" href="${waLink(phone,name,pw)}">${I('msg')} ${t('send_wa')}</a><button class="btn s" onclick="A.close()">${t('l_close')}</button></div>`);
+}
+A.credView=pid=>{const p=DB.profiles.find(x=>x.id===pid);if(!p)return;const pw=CRED(pid)||(DEMO?p.password:'');
+ modal(`<h3>${t('mk_acct')}</h3><p style="color:var(--m);margin:4px 0 14px">${esc(p.name||'')} · ${t('o_'+p.role)}</p>
+ <div class="an"><small>${t('login_phone')}</small><b dir="ltr" style="display:block;font-size:18px">${esc(p.email||'')}</b></div>
+ <div class="an"><small>${t('pw_saved')}</small>${pw?`<b dir="ltr" style="display:block;font-size:20px;letter-spacing:1px">${esc(pw)}</b>`:`<span style="display:block;color:var(--m)">${t('pw_unknown')}</span>`}</div>
+ <div class="row" style="justify-content:flex-end">${pw?`<button class="btn s" onclick="A.cp('${esc(pw)}')">${t('copy')}</button><a class="btn s" target="_blank" rel="noopener" href="${waLink(p.email,p.name,pw)}">${I('msg')}</a>`:''}<button class="btn" onclick="A.resetPw('${pid}')">${I('key')} ${t('set_pw')}</button><button class="btn s" onclick="A.close()">${t('l_close')}</button></div>`)};
+A.mkAcct=(tb,id)=>{
+ const r=DB[tb].find(x=>x.id===id);if(!r)return;const k=tb==='students'?'student_id':'teacher_id';
+ const ex=DB.profiles.find(p=>p[k]===id);if(ex)return A.credView(ex.id);
+ modal(`<h3>${t('mk_new')}</h3><p style="color:var(--m);margin:4px 0 14px">${esc(r.name)}</p>
+ <div class="fg"><label>${t('login_phone')}</label><input id="ma_t" dir="ltr" inputmode="tel" value="${esc(nph(r.phone||''))}" placeholder="07XXXXXXXXX"></div>
+ <div class="fg"><label>${t('password')}</label><div class="pw"><input id="ma_p" type="text" dir="ltr" value="${genPw()}"><button type="button" onclick="$('#ma_p').value=genPw()">↻</button></div></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn s" onclick="A.close()">${t('cancel')}</button><button class="btn" id="mab" onclick="A.doMk('${tb}','${id}')">${t('save')}</button></div>`)};
+A.doMk=async(tb,id)=>{const r=DB[tb].find(x=>x.id===id),bt=$('#mab');bt.disabled=true;
+ try{const u=await mkUser({name:r.name,phone:$('#ma_t').value,pw:$('#ma_p').value.trim(),role:tb==='students'?'student':'teacher',student_id:tb==='students'?id:null,teacher_id:tb==='teachers'?id:null});
+  if(r.phone!==u.phone)await api.save(tb,{...r,phone:u.phone});rerender();credShow(r.name,u.phone,u.pw)}catch(e){bt.disabled=false;toast(e.message||String(e),1)}};
+A.approve=id=>{const l=DB.leads.find(x=>x.id===id);if(!l)return;
+ const g=DB.groups.find(x=>nm('courses',x.course_id)===l.course);
+ modal(`<h3>${t('approve')}</h3><br>
+ <div class="fg"><label>${t('f_name')}</label><input id="ap_n" dir="auto" value="${esc(l.name)}"></div>
+ <div class="fg"><label>${t('login_phone')}</label><input id="ap_t" dir="ltr" inputmode="tel" value="${esc(nph(l.phone||''))}" placeholder="07XXXXXXXXX"></div>
+ <div class="fg"><label>${t('lead_gr')}${l.course?' — '+esc(l.course):''}</label><select id="ap_g"><option value="">—</option>${DB.groups.map(x=>`<option value="${x.id}" ${g&&g.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>
+ <div class="fg"><label>${t('set_pw')}</label><div class="pw"><input id="ap_p" type="text" dir="ltr" value="${genPw()}"><button type="button" onclick="$('#ap_p').value=genPw()">↻</button></div></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn s" onclick="A.close()">${t('cancel')}</button><button class="btn" id="apb" onclick="A.doApprove('${id}')">${t('approve')}</button></div>`)};
+A.doApprove=async id=>{const l=DB.leads.find(x=>x.id===id),name=$('#ap_n').value.trim(),bt=$('#apb');if(!name)return toast(t('required'),1);bt.disabled=true;
+ try{const sid=uid(),gid=$('#ap_g').value;
+  const u=await mkUser({name,phone:$('#ap_t').value,pw:$('#ap_p').value.trim(),role:'student',student_id:sid});
+  await api.save('students',{id:sid,name,phone:u.phone,notes:l.course?(lang==='ar'?'طلب تسجيل: ':'Requested: ')+l.course:'',extra:{}});
+  if(gid)await api.save('enrollments',{id:uid(),student_id:sid,group_id:gid,discount:0,date:today(),extra:{}});
+  await api.save('leads',{...l,status:'enrolled'});snap();rerender();credShow(name,u.phone,u.pw)}catch(e){bt.disabled=false;toast(e.message||String(e),1)}};
+A.leadSet=async(id,st)=>{const l=DB.leads.find(x=>x.id===id);if(!l)return;try{await api.save('leads',{...l,status:st});rerender()}catch(e){toast(e.message,1)}};
+A.myPw=()=>modal(`<h3>${t('my_pw')}</h3><br><div class="fg"><label>${t('new_pw')}</label><div class="pw"><input id="mp" type="password" dir="ltr" autocomplete="new-password"><button type="button" onclick="const i=$('#mp');i.type=i.type==='password'?'text':'password'">${I('eye')}</button></div></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn s" onclick="A.close()">${t('cancel')}</button><button class="btn" onclick="A.doMyPw()">${t('save')}</button></div>`);
+A.doMyPw=async()=>{const pw=$('#mp').value;if(pw.length<6)return toast(t('pw_short'),1);
+ try{if(DEMO){const p=demo.profiles.find(x=>x.id===S.user.id);if(p)p.password=pw;LS.set(demo)}else{const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;await sb.rpc('clear_cred')}A.close();toast(t('pw_done'))}catch(e){toast(e.message||String(e),1)}};
 const genPw=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';for(let i=0;i<6;i++)r+=c[Math.floor(Math.random()*c.length)];return r};
 A.resetPw=id=>{const p=DB.profiles.find(x=>x.id===id);if(!p)return;
  modal(`<h3>${t('reset_pw')}</h3><p style="color:var(--m);margin:4px 0 14px">${esc(p.name||'')} · <span dir="ltr">${esc(p.email||'')}</span></p>
@@ -1189,7 +1294,7 @@ A.resetPw=id=>{const p=DB.profiles.find(x=>x.id===id);if(!p)return;
  <p style="color:var(--m);font-size:13px">${t('pw_note')}</p>
  <div class="row" style="justify-content:flex-end"><button class="btn s" onclick="A.close()">${t('cancel')}</button><button class="btn" onclick="A.doReset('${id}')">${t('save')}</button></div>`)};
 A.doReset=async id=>{const pw=$('#np').value.trim();if(pw.length<6)return toast(t('pw_short'),1);
- try{if(DEMO){const p=demo.profiles.find(x=>x.id===id);if(p)p.password=pw;LS.set(demo)}else await A.fn({action:'reset',id,password:pw});A.close();toast(t('pw_done'))}catch(e){toast(e.message,1)}};
+ try{if(DEMO){const p=demo.profiles.find(x=>x.id===id);if(p)p.password=pw;LS.set(demo)}else await A.fn({action:'reset',id,password:pw});await api.save('credentials',{id,pw});toast(t('pw_done'));A.credView(id)}catch(e){toast(e.message,1)}};
 const seenK=()=>'ann_seen_'+(S.user?S.user.id:'');
 const annAll=()=>[...scope('announcements')].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
 const annUnread=()=>{const sn=lsg(seenK())||'';return annAll().filter(a=>(a.created_at||'')>sn).length};

@@ -1,4 +1,4 @@
-const C = "app-v7"; // غيّر الرقم مع كل تحديث كبير
+const C = "app-v8"; // غيّر الرقم مع كل تحديث كبير
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./index.html", "./icon-192.png"])).then(() => self.skipWaiting()));
 });
