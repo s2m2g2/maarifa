@@ -173,6 +173,23 @@ input,select,textarea,.mb{background:var(--c)}
 .lp-fb{margin-top:24px;padding-top:18px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
 .lp-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 10px 26px rgba(0,0,0,.35);z-index:25;text-decoration:none}
 aside .badge{background:#ef4444;color:#fff;min-width:22px;text-align:center}
+/* 3D */
+.lp-3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.lp-3d.on{opacity:1}
+.lp-hero{background:radial-gradient(120% 90% at 80% 0%,color-mix(in srgb,#f5a524 22%,transparent),transparent 55%),linear-gradient(160deg,#0a0f1a 0%,#101a2e 55%,color-mix(in srgb,var(--p) 40%,#0a0f1a) 100%)}
+.lp-hero::after{display:none}
+.lp-glass{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);transition:transform .15s ease-out;will-change:transform}
+.lp-hero h1{animation:bi 1s both}.lp-hero .lp-pill{animation:bi .8s both}.lp-hero p{animation:bi 1.1s .15s both}
+@keyframes bi{from{opacity:0;filter:blur(14px);transform:translateY(14px)}to{opacity:1;filter:none;transform:none}}
+.login{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,rgba(245,165,36,.2),transparent 55%),linear-gradient(160deg,#0a0f1a,#101a2e 60%,#0b2a3a)}
+.login .lp-3d{position:absolute}
+.login .lg-c{position:relative;z-index:1;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);color:#fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 30px 70px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.login .lg-c label,.login .lg-c h2,.login .lg-c p{color:#fff}
+.login .lg-c input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
+.login .lg-c .btn:not(.s){background:linear-gradient(135deg,#f5a524,#e8890c);color:#1b1304;box-shadow:0 10px 26px -8px #f5a524}
+.login .lg-c .btn.s,.login .lg-c .ib2{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.lg-ok{animation:ok .6s both}
+@keyframes ok{0%{transform:perspective(600px) rotateY(0)}50%{transform:perspective(600px) rotateY(180deg) scale(1.04);box-shadow:0 0 0 0 #22c55e}100%{transform:perspective(600px) rotateY(360deg);box-shadow:0 0 60px 6px rgba(34,197,94,.55)}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 /* ===== هيكل التطبيق (3 واجهات) + الحركة ===== */
@@ -281,7 +298,6 @@ tbody tr:hover{background:color-mix(in srgb,var(--p) 7%,transparent)}
 td.ac{white-space:nowrap}
 .modal{animation:fade .2s}
 .mb{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
-.login{background:radial-gradient(900px 500px at 80% -10%,color-mix(in srgb,var(--p) 30%,transparent),transparent),radial-gradient(700px 400px at 0% 110%,rgba(139,92,246,.22),transparent)}
 .lg-c{max-width:400px;animation:up .5s both}
 .lg-h{display:flex;align-items:center;gap:12px;margin:14px 0 20px;cursor:pointer}
 .lg-h i{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--p),#0ea5e9);display:grid;place-items:center;color:#fff;font-style:normal;animation:fl 3.2s ease-in-out infinite}
@@ -470,13 +486,14 @@ async function enter(p){
 }
 async function doLogin(){
  const em=$('#le').value.trim(),pw=$('#lp').value;
- if(DEMO){const p=demo.profiles.find(x=>x.email===em&&x.password===pw);if(!p)return toast(t('bad_login'),1);localStorage.setItem('maarifa_user',p.id);return enter(p)}
+ if(DEMO){const p=demo.profiles.find(x=>x.email===em&&x.password===pw);if(!p)return toast(t('bad_login'),1);localStorage.setItem('maarifa_user',p.id);return okAnim(p)}
  const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
  if(error)return toast(t('bad_login'),1);
  const {data:p,error:pe}=await sb.from('profiles').select('*').eq('id',data.user.id).maybeSingle();
  if(pe)return toast(pe.message,1);
- if(!p)return toast(t('no_profile'),1);enter(p);
+ if(!p)return toast(t('no_profile'),1);okAnim(p);
 }
+const okAnim=p=>{const c=document.querySelector('.lg-c');if(c)c.classList.add('lg-ok');setTimeout(()=>enter(p),c?650:0)};
 async function logout(){if(DEMO)localStorage.removeItem('maarifa_user');else await sb.auth.signOut();S.user=null;S.view='landing';history.replaceState({v:'landing',i:0},'');render()}
 
 /* ===== الصلاحيات والنطاق ===== */
@@ -600,16 +617,17 @@ function render(){
  document.documentElement.style.setProperty('--p',ST.color||DEF.color);
  document.title=iname()||'';
  const app=$('#app');
- if(S.view==='landing'){app.innerHTML=landing();initLanding();return}
+ kill3d();
+ if(S.view==='landing'){app.innerHTML=landing();initLanding();init3d();return}
  if(!S.user){
-  app.innerHTML=`<div class="login"><div class="card lg-c"><div class="row nw" style="justify-content:space-between"><button class="ib2" onclick="A.back()" aria-label="${t('l_back')}">${I('arrow','ic-back')}</button><div class="row nw"><button class="ib2" onclick="A.theme()" aria-label="theme">${themeIc()}</button><button class="ib2 tx" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button></div></div>
+  app.innerHTML=`<div class="login"><canvas class="lp-3d" aria-hidden="true"></canvas><div class="card lg-c"><div class="row nw" style="justify-content:space-between"><button class="ib2" onclick="A.back()" aria-label="${t('l_back')}">${I('arrow','ic-back')}</button><div class="row nw"><button class="ib2" onclick="A.theme()" aria-label="theme">${themeIc()}</button><button class="ib2 tx" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button></div></div>
   <div class="lg-h" onclick="A.back()"><i>${I('grad')}</i><h2>${esc(iname())}</h2></div>
   <div class="fg"><label>${t('email')}</label><input id="le" dir="auto" autocomplete="username"></div>
   <div class="fg"><label>${t('password')}</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" id="eyeb" onclick="A.eye()" aria-label="show password">${I('eye')}</button></div></div>
   <button class="btn" style="width:100%" onclick="doLogin()">${t('login')}</button>
   <button class="btn s" id="inst" style="width:100%;margin-top:8px" onclick="A.install()" ${dip?'':'hidden'}>${t('install')}</button>
   ${isIOS?`<p style="color:var(--m);font-size:13px">${t('ios_hint')}</p>`:''}
-  ${DEMO?`<p style="color:var(--m);font-size:12px">${t('demo_hint')}</p>`:''}</div></div>`;return}
+  ${DEMO?`<p style="color:var(--m);font-size:12px">${t('demo_hint')}</p>`:''}</div></div>`;init3d();return}
  const r=S.user.role,pages=visPages();if(!pages.includes(S.page))S.page=pages[0];
  const home=pages[0],inner=S.page!==home,adm=r==='admin',nl=newLeads();
  const item=p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span>${p==='leads'&&nl?`<b class="nb">${nl}</b>`:''}</a>`;
@@ -950,7 +968,7 @@ function landing(){
    <button class="btn" onclick="${S.user?'A.backApp()':'A.toLogin()'}">${S.user?t('l_dash'):t('l_enter')}</button>${S.user?`<button class="btn s lp-ib" onclick="logout()" title="${t('signout')}" aria-label="${t('signout')}">${I('logout')}</button>`:''}
    <button class="btn s lp-ib lp-mb" aria-label="menu" onclick="$('#lpl').classList.toggle('open')">${I('menu')}</button>
   </div></div></nav>
- <header class="lp-hero"><div class="lp-w lp-hg">
+ <header class="lp-hero"><canvas class="lp-3d" aria-hidden="true"></canvas><div class="lp-w lp-hg">
   <div class="rv"><span class="lp-pill">🎓 ${esc(iname())}</span><h1>${esc(sl(s,'hero'))}</h1><p>${esc(sl(s,'sub'))}</p>
    <div class="row" style="gap:12px"><button class="lp-btn w" onclick="A.reg()">${t('l_reg')}</button>${wl?`<a class="lp-btn g" target="_blank" rel="noopener" href="${esc(wl)}">💬 ${t('l_wa')}</a>`:''}</div></div>
   <div class="lp-glass rv">${panel}</div>
@@ -995,6 +1013,66 @@ function initLanding(){
  els.forEach(e=>io.observe(e));
 }
 A.sc=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});const l=$('#lpl');if(l)l.classList.remove('open')};
+
+/* ===== مشهد ثلاثي الأبعاد (Three.js) ===== */
+let R3=null;
+const kill3d=()=>{if(R3){R3();R3=null}};
+const ok3d=()=>{try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return false;if((navigator.hardwareConcurrency||4)<=2)return false;const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}};
+let th3=null;
+const load3=()=>th3||(th3=new Promise((ok,no)=>{if(window.THREE)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)}));
+async function init3d(){
+ const cv=document.querySelector('canvas.lp-3d');if(!cv||!ok3d())return;
+ try{await load3()}catch(e){return}
+ if(!document.body.contains(cv)||!window.THREE)return;
+ const T=THREE,host=cv.parentElement,small=innerWidth<700;
+ const rd=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!small,powerPreference:'low-power'});
+ rd.setPixelRatio(Math.min(devicePixelRatio||1,small?1.5:2));
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.1,100);cam.position.set(0,0,9);
+ /* شرائط ذهبية منسابة */
+ const mk=(col,a,y,z,ph)=>{
+  const g=new T.PlaneGeometry(22,3.2,small?60:120,16),
+  m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
+   uniforms:{u:{value:0},c:{value:new T.Color(col)},a:{value:a}},
+   vertexShader:'uniform float u;varying vec2 v;void main(){v=uv;vec3 p=position;float x=p.x*.35+'+ph.toFixed(2)+';p.z+=sin(x+u)*1.6+sin(x*2.1-u*1.3)*.5;p.y+=cos(x*.8+u*.7)*1.1+p.y*sin(x+u)*.35;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+   fragmentShader:'uniform vec3 c;uniform float a;varying vec2 v;void main(){float e=smoothstep(0.,.5,v.y)*smoothstep(1.,.5,v.y);float h=smoothstep(0.,.12,v.x)*smoothstep(1.,.88,v.x);gl_FragColor=vec4(c*(.5+e),e*h*a);}'});
+  const o=new T.Mesh(g,m);o.position.set(0,y,z);o.rotation.set(.35,0,-.12);sc.add(o);return m};
+ const rb=[mk('#f5a524',.55,-.6,-2,0),mk('#ffcf70',.35,.8,-3.5,2),mk('#0ea5e9',.28,-1.8,-5,4)];
+ /* غبار ضوئي */
+ const N=small?160:380,pa=new Float32Array(N*3);for(let i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*20;pa[i*3+1]=(Math.random()-.5)*11;pa[i*3+2]=(Math.random()-.5)*10-1}
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pa,3));
+ const pt=new T.Points(pg,new T.PointsMaterial({color:0xffe2a0,size:.05,transparent:true,opacity:.75,depthWrite:false,blending:T.AdditiveBlending}));sc.add(pt);
+ /* قبعة التخرج */
+ const cap=new T.Group(),gold=new T.MeshStandardMaterial({color:0xf5a524,metalness:.7,roughness:.3}),dark=new T.MeshStandardMaterial({color:0x1b2233,metalness:.4,roughness:.45});
+ const top=new T.Mesh(new T.BoxGeometry(3,.14,3),dark);top.rotation.y=Math.PI/4;cap.add(top);
+ const bs=new T.Mesh(new T.CylinderGeometry(.95,1.1,.9,28),dark);bs.position.y=-.55;cap.add(bs);
+ const bt=new T.Mesh(new T.SphereGeometry(.14,16,16),gold);bt.position.y=.16;cap.add(bt);
+ const cord=new T.Mesh(new T.CylinderGeometry(.03,.03,1.5,8),gold);cord.position.set(1.05,-.58,1.05);cap.add(cord);
+ const tas=new T.Mesh(new T.CylinderGeometry(.09,.15,.4,12),gold);tas.position.set(1.05,-1.4,1.05);cap.add(tas);
+ const edge=new T.LineSegments(new T.EdgesGeometry(top.geometry),new T.LineBasicMaterial({color:0xffcf70}));edge.rotation.y=Math.PI/4;cap.add(edge);
+ cap.position.set(small?-.6:0,small?3.6:2.7,1);cap.scale.setScalar(small?.34:.62);cap.rotation.x=.8;sc.add(cap);
+ sc.add(new T.AmbientLight(0xffffff,.7));const dl=new T.DirectionalLight(0xffe0a0,2.2);dl.position.set(3,5,6);sc.add(dl);
+ const bl=new T.PointLight(0x0ea5e9,30,20);bl.position.set(-5,-2,3);sc.add(bl);
+ let mx=0,my=0,tx=0,ty=0,run=true,vis=true,t0=performance.now(),raf=0;
+ const pm=e=>{const r=host.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*2;my=((e.clientY-r.top)/r.height-.5)*2};
+ host.addEventListener('pointermove',pm);
+ const dv=e=>{if(e.gamma!=null){mx=Math.max(-1,Math.min(1,e.gamma/30));my=Math.max(-1,Math.min(1,(e.beta-45)/30))}};
+ if(small&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')addEventListener('deviceorientation',dv);
+ const rs=()=>{const w=host.clientWidth,h=host.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};rs();
+ const ro=new ResizeObserver(rs);ro.observe(host);
+ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(host);
+ const gl=host.querySelector('.lp-glass,.lg-c');
+ const loop=now=>{raf=requestAnimationFrame(loop);if(!run||!vis||document.hidden)return;
+  const s=(now-t0)/1000;tx+=(mx-tx)*.05;ty+=(my-ty)*.05;
+  rb.forEach((m,i)=>m.uniforms.u.value=s*(.6+i*.15));
+  pt.rotation.y=s*.03;pt.position.y=Math.sin(s*.4)*.15;
+  cap.rotation.y=s*.5+tx*.6;cap.rotation.x=.8+ty*.25;cap.position.y=(small?3.6:2.7)+Math.sin(s*1.2)*.15;
+  cam.position.x=tx*.7;cam.position.y=-ty*.4;cam.lookAt(0,0,0);
+  if(gl&&!small)gl.style.transform='perspective(900px) rotateY('+(tx*-7)+'deg) rotateX('+(ty*5)+'deg)';
+  rd.render(sc,cam)};
+ raf=requestAnimationFrame(loop);cv.classList.add('on');
+ R3=()=>{cancelAnimationFrame(raf);run=false;host.removeEventListener('pointermove',pm);removeEventListener('deviceorientation',dv);ro.disconnect();io.disconnect();
+  sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});rd.dispose()};
+}
 
 /* ===== نموذج التسجيل (للزائر) ===== */
 A.reg=cid=>{
