@@ -60,11 +60,6 @@ input[type=checkbox],input[type=radio]{width:auto}
 .login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
 .login .card{width:100%;max-width:380px}
 #menu{display:none}
-@media(max-width:800px){
- aside{display:none}
- aside.open{display:block;position:fixed;inset-block:0;inset-inline-start:0;z-index:40;height:100%}
- #menu{display:inline-block}
-}
 [hidden]{display:none!important}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0c0e14;--c:#161a23;--t:#e5e7eb;--m:#94a3b8;--b:#2a3040}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c0e14;--c:#161a23;--t:#e5e7eb;--m:#94a3b8;--b:#2a3040}}
@@ -180,6 +175,123 @@ input,select,textarea,.mb{background:var(--c)}
 aside .badge{background:#ef4444;color:#fff;min-width:22px;text-align:center}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
+/* ===== هيكل التطبيق (3 واجهات) + الحركة ===== */
+:root{--off:-105%}
+[dir=rtl]{--off:105%}
+.ic{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+[dir=rtl] .ic-back{transform:scaleX(-1)}
+.shell.adm{display:flex}
+.shell.usr{display:block}
+.mw{flex:1;min-width:0;min-height:100dvh;display:flex;flex-direction:column}
+.mw>main{flex:1}
+.nw{flex-wrap:nowrap;min-width:0}
+.tx{font-size:14px}
+.mut{color:var(--m)}
+.tb{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 8px calc(14px + env(safe-area-inset-left));background:var(--c);background:color-mix(in srgb,var(--c) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--b)}
+.tb h2{font-size:18px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib2{min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--t);cursor:pointer;display:inline-grid;place-items:center;font:inherit;font-weight:700;transition:background .2s,transform .15s,color .2s}
+.ib2:hover{background:var(--b)}
+.ib2:active{transform:scale(.92)}
+.ib2 .ic{width:22px;height:22px;transition:transform .3s}
+.ib2:hover .ic{transform:rotate(-8deg) scale(1.12)}
+.lo:hover{color:#ef4444}
+.lgb{width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--p),#0ea5e9);display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 16px -6px var(--p);transition:transform .2s}
+.lgb:hover{transform:rotate(-6deg) scale(1.06)}
+.hm{display:flex;gap:4px;align-items:center}
+.mnb{display:none}
+.shell aside{background:linear-gradient(180deg,#0f172a,#0b1220);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));width:256px}
+.sh{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;cursor:pointer;color:#fff}
+.sh i{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--p),#0ea5e9);display:grid;place-items:center;font-style:normal;flex-shrink:0;transition:transform .3s}
+.sh:hover i{transform:rotate(-8deg) scale(1.06)}
+.sh b{font-size:16px;line-height:1.3}
+aside nav{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+aside nav a{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:12px;cursor:pointer;color:#cbd5e1;position:relative;min-height:46px;margin:0;transition:background .2s,color .2s}
+aside nav a i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac);transition:transform .25s,background .25s;flex-shrink:0;font-style:normal}
+aside nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+aside nav a:hover i{transform:rotate(-8deg) scale(1.12)}
+aside nav a.on{background:color-mix(in srgb,var(--ac) 22%,transparent);color:#fff}
+aside nav a.on i{background:var(--ac);color:#fff;box-shadow:0 6px 14px -4px var(--ac)}
+.nb{margin-inline-start:auto;background:#ef4444;color:#fff;border-radius:99px;font-size:12px;min-width:22px;text-align:center;padding:1px 7px;animation:pulse 1.8s infinite}
+.sf{border-top:1px solid #1e293b;padding-top:8px;display:grid;gap:2px}
+.sf button{display:flex;align-items:center;gap:12px;background:none;border:0;color:#94a3b8;font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:44px}
+.sf button:hover{background:rgba(255,255,255,.07);color:#fff}
+.sf .tx{width:20px;text-align:center}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+@media(max-width:800px){
+ .shell aside{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:60;width:272px;height:100dvh;transform:translateX(var(--off));transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+ .shell aside.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.5)}
+ .mnb{display:inline-grid}
+ .hm{display:none!important}
+}
+.bn{position:fixed;bottom:0;inset-inline:0;z-index:40;display:flex;background:var(--c);background:color-mix(in srgb,var(--c) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--b);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bn a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--m);cursor:pointer;min-height:54px;transition:color .2s}
+.bn a i{display:grid;place-items:center;width:48px;height:28px;border-radius:14px;transition:background .25s,transform .25s;font-style:normal}
+.bn a.on{color:var(--ac);font-weight:600}
+.bn a.on i{background:color-mix(in srgb,var(--ac) 18%,transparent);transform:translateY(-2px) scale(1.06)}
+.bn a:active i{transform:scale(.9)}
+.shell.usr .mw>main{padding-bottom:calc(92px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto;width:100%}
+.kg{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+@media(max-width:600px){.kg{grid-template-columns:1fr 1fr}.kg>:last-child:nth-child(odd){grid-column:1/-1}}
+.kp{position:relative;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 16%,var(--c)),var(--c));border:1px solid color-mix(in srgb,var(--ac) 28%,var(--b));border-radius:18px;padding:14px;transition:transform .2s,box-shadow .2s}
+.kp[onclick]{cursor:pointer}
+.kp:hover{transform:translateY(-4px);box-shadow:0 14px 26px -16px var(--ac)}
+.kp i{width:38px;height:38px;border-radius:12px;background:var(--ac);color:#fff;display:grid;place-items:center;margin-bottom:10px;box-shadow:0 8px 16px -8px var(--ac);transition:transform .3s;font-style:normal}
+.kp:hover i{transform:rotate(-10deg) scale(1.1)}
+.kp small{display:block;color:var(--m);font-size:13px}
+.kp b{font-size:22px;display:inline-block;margin-top:2px}
+.kp em{font-style:normal;color:var(--m);font-size:12px;margin-inline-start:4px}
+.gb{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;border-radius:22px;padding:22px;margin-bottom:16px;background:linear-gradient(120deg,var(--p),#0ea5e9,#8b5cf6,var(--p));background-size:300% 300%;animation:gshift 14s ease infinite;box-shadow:0 18px 40px -22px var(--p)}
+.gb h1{margin:0 0 4px;font-size:clamp(20px,4vw,28px)}
+.gb p{margin:0;opacity:.92}
+.gb .fl{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);display:grid;place-items:center;animation:fl 3.2s ease-in-out infinite;flex-shrink:0}
+.gb .fl .ic{width:34px;height:34px}
+@keyframes gshift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.5)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.stg>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.stg>*:nth-child(2){animation-delay:.05s}.stg>*:nth-child(3){animation-delay:.1s}.stg>*:nth-child(4){animation-delay:.15s}.stg>*:nth-child(5){animation-delay:.2s}.stg>*:nth-child(6){animation-delay:.25s}.stg>*:nth-child(7){animation-delay:.3s}.stg>*:nth-child(8){animation-delay:.35s}
+.qa{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.qa button{display:flex;align-items:center;gap:8px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:14px;padding:0 16px;min-height:48px;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s}
+.qa button:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 10px 20px -14px var(--ac)}
+.qa button .ic{color:var(--ac)}
+.gc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--b);flex-wrap:wrap}
+.gc:last-child{border-bottom:0}
+.gc small{display:block;color:var(--m)}
+.pb{height:12px;border-radius:99px;background:var(--b);overflow:hidden}
+.pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p),#0ea5e9);animation:grow 1s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+[dir=rtl] .pb i{transform-origin:right}
+.ring{--v:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--p) calc(var(--v)*1%),var(--b) 0);display:grid;place-items:center;position:relative;flex-shrink:0}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--c)}
+.ring b{position:relative;z-index:1;font-size:20px}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s;box-shadow:0 8px 18px -10px var(--p);gap:6px}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:active{transform:scale(.97)}
+.btn.s{box-shadow:none}
+.ib{color:var(--m);border-radius:10px;transition:background .2s,color .2s,transform .15s;display:inline-grid;place-items:center}
+.ib:hover{background:var(--b);color:var(--t);transform:scale(1.1)}
+.ib.dl:hover{color:#ef4444}
+.ib .ic{width:19px;height:19px}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:color-mix(in srgb,var(--p) 7%,transparent)}
+td.ac{white-space:nowrap}
+.modal{animation:fade .2s}
+.mb{animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+.login{background:radial-gradient(900px 500px at 80% -10%,color-mix(in srgb,var(--p) 30%,transparent),transparent),radial-gradient(700px 400px at 0% 110%,rgba(139,92,246,.22),transparent)}
+.lg-c{max-width:400px;animation:up .5s both}
+.lg-h{display:flex;align-items:center;gap:12px;margin:14px 0 20px;cursor:pointer}
+.lg-h i{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--p),#0ea5e9);display:grid;place-items:center;color:#fff;font-style:normal;animation:fl 3.2s ease-in-out infinite}
+.lg-h h2{margin:0;font-size:22px}
+.pw{position:relative}
+[dir=rtl] .pw input{padding-left:50px}
+[dir=ltr] .pw input{padding-right:50px}
+.pw button{position:absolute;top:0;bottom:0;border:0;background:none;color:var(--m);cursor:pointer;min-width:46px;display:grid;place-items:center}
+[dir=rtl] .pw button{left:0}
+[dir=ltr] .pw button{right:0}
 </style>
 </head>
 <body>
@@ -234,7 +346,8 @@ n_site:['الموقع العام','Public site'],f_course:['الدورة الم�
 to_student:['تحويل إلى طالب','Convert to student'],converted:['تم تحويله إلى طالب','Converted to student'],wa_reply:['السلام عليكم {name}، شكراً لتسجيلك في {inst}. نود التواصل معك بخصوص {course}.','Hello {name}, thank you for registering at {inst}. We would like to follow up about {course}.'],
 site_contact:['الاتصال والموقع','Contact & location'],site_texts:['النصوص الرئيسية','Main texts'],site_sections:['أقسام الصفحة','Page sections'],wa_num:['رقم واتساب (إن اختلف)','WhatsApp number (if different)'],insta:['إنستغرام (اسم المستخدم)','Instagram username'],
 sf_hero:['عنوان الصفحة','Headline'],sf_sub:['النص التعريفي','Subtitle'],sf_about:['عن المعهد','About'],sf_addr:['العنوان','Address'],sf_hours:['ساعات الدوام','Opening hours'],sf_credit:['سطر التطوير','Developer credit'],sf_map:['رابط الخريطة (Google Maps)','Map link (Google Maps)'],sf_years:['سنوات الخبرة (اختياري)','Years of experience (optional)'],sf_curl:['رابط سطر التطوير','Credit link'],
-sec_stats:['الأرقام','Numbers'],sec_courses:['الدورات','Courses'],sec_teachers:['المدرّسون','Instructors'],sec_location:['الموقع والتواصل','Location & contact'],publish_save:['حفظ ونشر','Save & publish'],view_site:['معاينة الموقع','Preview site'],auto_note:['الدورات والمدرّسون والأرقام تتحدّث تلقائياً من بياناتك.','Courses, instructors and numbers update automatically from your data.']
+sec_stats:['الأرقام','Numbers'],sec_courses:['الدورات','Courses'],sec_teachers:['المدرّسون','Instructors'],sec_location:['الموقع والتواصل','Location & contact'],publish_save:['حفظ ونشر','Save & publish'],view_site:['معاينة الموقع','Preview site'],auto_note:['الدورات والمدرّسون والأرقام تتحدّث تلقائياً من بياناتك.','Courses, instructors and numbers update automatically from your data.'],
+hello:['أهلاً','Welcome'],theme:['المظهر','Theme'],today:['دروس اليوم','Today'],no_today:['لا توجد دروس اليوم','No classes today'],q_student:['إضافة طالب','Add student'],q_payment:['تسجيل دفعة','Record payment'],enroll:['تسجيل بدورة','Enroll in a course'],att_rate:['نسبة الحضور','Attendance rate'],latest_grades:['آخر الدرجات','Latest grades'],finance:['الأقساط','Installments']
 };
 const lsg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsd=k=>{try{localStorage.removeItem(k)}catch(e){}};
 let lang=lsg('lang')||'ar';
@@ -253,14 +366,13 @@ function toast(m,err){const d=document.createElement('div');d.className='toast'+
 /* ===== المخطط ===== */
 const TABLES=['students','teachers','courses','groups','enrollments','payments','grades','teacher_pay','expenses','attendance','profiles','leads'];
 const E={
-students:[['name','text',1],['phone'],['parent_phone'],['birth','date'],['address'],['status','select',0,['active','inactive']],['notes','area']],
-teachers:[['name','text',1],['phone'],['specialty'],['salary','number'],['notes','area']],
+students:[['name','text',1],['phone'],['notes','area']],
+teachers:[['name','text',1],['phone'],['specialty'],['notes','area']],
 courses:[['name','text',1],['price','number'],['hours','number'],['description','area']],
 groups:[['name','text',1],['course_id','ref:courses'],['teacher_id','ref:teachers'],['room'],['days'],['time'],['start_date','date'],['end_date','date']],
 enrollments:[['student_id','ref:students',1],['group_id','ref:groups',1],['discount','number'],['date','date']],
 payments:[['student_id','ref:students',1],['amount','number',1],['date','date'],['method','select',0,['cash','card','transfer']],['note']],
 grades:[['student_id','ref:students',1],['group_id','ref:groups',1],['exam','text',1],['score','number',1],['max','number']],
-teacher_pay:[['teacher_id','ref:teachers',1],['amount','number',1],['month'],['date','date']],
 expenses:[['title','text',1],['amount','number',1],['category','select',0,['rent','utilities','supplies','marketing','other']],['date','date']],
 profiles:[['name','text',1],['email','text',1],['password','password'],['role','select',1,['admin','teacher','student']],['student_id','ref:students'],['teacher_id','ref:teachers']],
 leads:[['name','text',1],['phone'],['course'],['note','area'],['status','select',1,['new','contacted','enrolled','rejected']],['date','date']]
@@ -270,10 +382,11 @@ const fields=tb=>[...E[tb].map(F),...((ST.extra||{})[tb]||[]).map(x=>({k:'x_'+x.
 const flabel=f=>f.x?(lang==='ar'?f.lbl.ar:f.lbl.en):t('f_'+f.k);
 const val=(r,f)=>f.x?(r.extra||{})[f.k.slice(2)]:r[f.k];
 const MONEY=['amount','price','salary','discount'];
-const NAVI={dashboard:'📊',students:'🎓',teachers:'👨‍🏫',courses:'📚',groups:'👥',enrollments:'📝',attendance:'✅',payments:'💰',grades:'🏆',teacher_pay:'💵',expenses:'🧾',reports:'📈',profiles:'🔐',settings:'⚙️',portal:'🏠',leads:'📥',site:'🌐'};
+const NAVI={dashboard:'home',leads:'inbox',students:'users',teachers:'teacher',courses:'book',groups:'layers',attendance:'check',payments:'wallet',grades:'award',expenses:'receipt',reports:'chart',site:'globe',profiles:'shield',settings:'sliders',portal:'home'};
+const ACC={dashboard:'#0f766e',leads:'#f59e0b',students:'#3b82f6',teachers:'#8b5cf6',courses:'#ec4899',groups:'#06b6d4',attendance:'#22c55e',payments:'#10b981',grades:'#f97316',expenses:'#ef4444',reports:'#6366f1',site:'#14b8a6',profiles:'#64748b',settings:'#64748b',portal:'#0f766e'};
 const ROLE_PAGES={
-admin:['dashboard','leads','students','teachers','courses','groups','enrollments','attendance','payments','grades','teacher_pay','expenses','reports','site','profiles','settings'],
-teacher:['dashboard','groups','students','attendance','grades'],
+admin:['dashboard','leads','students','teachers','courses','groups','attendance','payments','grades','expenses','reports','site','profiles','settings'],
+teacher:['dashboard','groups','attendance','grades'],
 student:['portal','groups','grades','payments']};
 const navLabel=p=>t(T['e_'+p]?'e_'+p:'n_'+p);
 
@@ -347,22 +460,24 @@ async function boot(){
  await api.loadSettings().catch(()=>{ST={...DEF}});await api.loadPub();
  if(PUB.brand&&PUB.brand.name_ar)ST={...ST,...PUB.brand};
  if(location.hash==='#login')S.view='login';
+ history.replaceState({v:S.view,p:S.page,i:0},'');
  render();
 }
 async function enter(p){
  S.user=p;S.view='app';$('#app').innerHTML=SKEL;await api.loadSettings();await api.loadPub();
  await Promise.all(TABLES.map(tb=>api.load(tb).catch(()=>{DB[tb]=[]})));
- S.page=visPages()[0];render();
+ S.page=visPages()[0];history.replaceState({v:'app',p:S.page,i:0},'');render();
 }
 async function doLogin(){
  const em=$('#le').value.trim(),pw=$('#lp').value;
  if(DEMO){const p=demo.profiles.find(x=>x.email===em&&x.password===pw);if(!p)return toast(t('bad_login'),1);localStorage.setItem('maarifa_user',p.id);return enter(p)}
  const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
  if(error)return toast(t('bad_login'),1);
- const {data:p}=await sb.from('profiles').select('*').eq('id',data.user.id).maybeSingle();
+ const {data:p,error:pe}=await sb.from('profiles').select('*').eq('id',data.user.id).maybeSingle();
+ if(pe)return toast(pe.message,1);
  if(!p)return toast(t('no_profile'),1);enter(p);
 }
-async function logout(){if(DEMO)localStorage.removeItem('maarifa_user');else await sb.auth.signOut();S.user=null;S.view='landing';render()}
+async function logout(){if(DEMO)localStorage.removeItem('maarifa_user');else await sb.auth.signOut();S.user=null;S.view='landing';history.replaceState({v:'landing',i:0},'');render()}
 
 /* ===== الصلاحيات والنطاق ===== */
 const canW=tb=>S.user.role==='admin'||(S.user.role==='teacher'&&tb==='grades');
@@ -394,7 +509,44 @@ const wa=(s,rem)=>{let p=(s.parent_phone||s.phone||'').replace(/\D/g,'');if(p.st
 
 /* ===== الواجهة العامة ===== */
 const A={};
-let theme=lsg('theme')||'auto';const THI={auto:'🌓',light:'☀️',dark:'🌙'};
+const IC={
+home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+teacher:'<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
+book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+wallet:'<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+award:'<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/><path d="M12 17.5v-11"/>',
+chart:'<path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/>',
+inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+sliders:'<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+arrow:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+eyeoff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10-8-10-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="m1 1 22 22"/>',
+msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+grad:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>'
+};
+const I=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+let theme=lsg('theme')||'auto';
+const themeIc=()=>I(theme==='dark'?'moon':theme==='light'?'sun':'auto');
 function applyTheme(){const r=document.documentElement;if(theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',theme)}
 A.theme=()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];lss('theme',theme);applyTheme();render()};
 applyTheme();
@@ -403,6 +555,46 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;const b=$('#
 addEventListener('appinstalled',()=>{dip=null;const b=$('#inst');if(b)b.hidden=true});
 A.install=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;const b=$('#inst');if(b)b.hidden=true};
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
+const DAYS=[['الأحد','Sun'],['الاثنين','الإثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu'],['الجمعة','Fri'],['السبت','Sat']];
+
+/* ===== التنقل والرجوع (history) ===== */
+const hi=()=>(history.state&&history.state.i)||0;
+function push(v,p){S.view=v;if(p)S.page=p;history.pushState({v,p:S.page,pv:(v==='landing'&&S.user)?1:0,i:hi()+1},'');render();scrollTo(0,0)}
+function applyState(st){
+ st=st||{v:S.user?'app':'landing',i:0};
+ if(S.user){
+  if(st.v==='login')st={v:'app',p:visPages()[0],i:0};
+  if(st.v==='landing'&&!st.pv){st={v:'app',p:visPages()[0],i:0};history.replaceState(st,'')}
+ }else if(st.v!=='login')st={v:'landing',i:0};
+ S.view=st.v;if(st.p)S.page=st.p;
+ render();scrollTo(0,0);
+}
+const rmModal=()=>{const m=$('#md');if(m)m.remove()};
+addEventListener('popstate',e=>{
+ if(S.skip){S.skip=0;return}
+ if(S.mh||$('#md')){S.mh=false;rmModal();return}
+ A.drawer(0);applyState(e.state);
+});
+A.go=p=>{A.drawer(0);if(S.view==='app'&&p===S.page){scrollTo({top:0,behavior:'smooth'});return}push('app',p)};
+A.back=()=>{if(hi()>0)history.back();else{S.view=S.user?'app':'landing';history.replaceState({v:S.view,p:S.page,i:0},'');render();scrollTo(0,0)}};
+A.home=()=>{if(S.view==='app'&&S.user)A.go(visPages()[0])};
+A.top=()=>scrollTo({top:0,behavior:'smooth'});
+A.toLogin=()=>push('login');
+A.viewSite=()=>{A.drawer(0);push('landing')};
+A.backApp=()=>push('app',S.page);
+A.drawer=o=>{const sd=$('#sd'),ov=$('.ov');if(!sd)return;const on=o===undefined?!sd.classList.contains('open'):!!o;sd.classList.toggle('open',on);if(ov)ov.classList.toggle('on',on)};
+A.lang=()=>{lang=lang==='ar'?'en':'ar';lss('lang',lang);render()};
+A.filter=q=>document.querySelectorAll('#tb tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q.toLowerCase())?'':'none');
+A.eye=()=>{const i=$('#lp'),b=$('#eyeb');if(!i||!b)return;i.type=i.type==='password'?'text':'password';b.innerHTML=I(i.type==='password'?'eye':'eyeoff')};
+/* إغلاق القوائم: الضغط خارجها، السحب، أو Esc */
+let tx0=0;
+document.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{const sd=$('#sd');if(!sd||!sd.classList.contains('open'))return;const dx=e.changedTouches[0].clientX-tx0,rtl=document.documentElement.dir==='rtl';if((rtl&&dx>60)||(!rtl&&dx<-60))A.drawer(0)},{passive:true});
+document.addEventListener('click',e=>{const l=$('#lpl');if(l&&l.classList.contains('open')&&!e.target.closest('#lpl')&&!e.target.closest('.lp-mb'))l.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#md'))A.close();else{A.drawer(0);const l=$('#lpl');if(l)l.classList.remove('open')}});
+
+/* ===== العرض الرئيسي ===== */
+function afterRender(){document.querySelectorAll('#pg [data-count]').forEach(countUp)}
 function render(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.documentElement.style.setProperty('--p',ST.color||DEF.color);
@@ -410,31 +602,41 @@ function render(){
  const app=$('#app');
  if(S.view==='landing'){app.innerHTML=landing();initLanding();return}
  if(!S.user){
-  app.innerHTML=`<div class="login"><div class="card"><div class="row" style="justify-content:space-between"><h2>🎓 ${esc(iname())}</h2><div class="row"><button class="btn s" onclick="A.toLanding()">${t('l_back')}</button><button class="btn s" onclick="A.theme()">${THI[theme]}</button><button class="btn s" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button></div></div><br>
+  app.innerHTML=`<div class="login"><div class="card lg-c"><div class="row nw" style="justify-content:space-between"><button class="ib2" onclick="A.back()" aria-label="${t('l_back')}">${I('arrow','ic-back')}</button><div class="row nw"><button class="ib2" onclick="A.theme()" aria-label="theme">${themeIc()}</button><button class="ib2 tx" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button></div></div>
+  <div class="lg-h" onclick="A.back()"><i>${I('grad')}</i><h2>${esc(iname())}</h2></div>
   <div class="fg"><label>${t('email')}</label><input id="le" dir="auto" autocomplete="username"></div>
-  <div class="fg"><label>${t('password')}</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+  <div class="fg"><label>${t('password')}</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button type="button" id="eyeb" onclick="A.eye()" aria-label="show password">${I('eye')}</button></div></div>
   <button class="btn" style="width:100%" onclick="doLogin()">${t('login')}</button>
   <button class="btn s" id="inst" style="width:100%;margin-top:8px" onclick="A.install()" ${dip?'':'hidden'}>${t('install')}</button>
   ${isIOS?`<p style="color:var(--m);font-size:13px">${t('ios_hint')}</p>`:''}
   ${DEMO?`<p style="color:var(--m);font-size:12px">${t('demo_hint')}</p>`:''}</div></div>`;return}
- const pages=visPages();if(!pages.includes(S.page))S.page=pages[0];
- app.innerHTML=`<div class="shell"><aside id="sd"><h1>🎓 ${esc(iname())}</h1>${pages.map(p=>`<a class="${p===S.page?'on':''}" onclick="A.go('${p}')"><span>${NAVI[p]}</span>${navLabel(p)}${p==='leads'&&newLeads()?`<span class="badge" style="margin-inline-start:auto">${newLeads()}</span>`:''}</a>`).join('')}</aside>
- <main><div class="top"><div class="row"><button class="btn s" id="menu" onclick="$('#sd').classList.toggle('open')">☰</button><h2>${navLabel(S.page)}</h2></div>
- <div class="row"><span class="badge">${esc(S.user.name||'')} · ${t('o_'+S.user.role)}</span><button class="btn s" id="inst" onclick="A.install()" ${dip?'':'hidden'}>📲</button><button class="btn s" onclick="A.theme()">${THI[theme]}</button><button class="btn s" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button>${S.user.role==='admin'?`<button class="btn s" onclick="A.viewSite()" title="${t('view_site')}">🌐</button>`:''}<button class="btn s" onclick="logout()">${t('signout')}</button></div></div>
- ${isIOS&&!lsg('iosx')?`<div class="card row" style="justify-content:space-between"><span>${t('ios_hint')}</span><button class="ib" onclick="lss('iosx',1);this.parentNode.remove()">✕</button></div>`:''}<div id="pg">${pageHTML()}</div></main></div>`;
+ const r=S.user.role,pages=visPages();if(!pages.includes(S.page))S.page=pages[0];
+ const home=pages[0],inner=S.page!==home,adm=r==='admin',nl=newLeads();
+ const item=p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span>${p==='leads'&&nl?`<b class="nb">${nl}</b>`:''}</a>`;
+ const tools=`<button class="ib2" onclick="A.theme()" aria-label="theme">${themeIc()}</button><button class="ib2 tx" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button>`;
+ const bar=`<header class="tb"><div class="row nw">
+  ${adm?`<button class="ib2 mnb" onclick="A.drawer()" aria-label="menu">${I('menu')}</button>`:''}
+  ${inner?`<button class="ib2" onclick="A.back()" aria-label="${t('l_back')}">${I('arrow','ic-back')}</button>`:''}
+  <button class="lgb" onclick="A.home()" aria-label="home">${I('grad')}</button><h2>${navLabel(S.page)}</h2></div>
+  <div class="row nw">${adm?`<span class="hm">${tools}<button class="ib2" onclick="A.viewSite()" title="${t('view_site')}" aria-label="${t('view_site')}">${I('globe')}</button></span>`:tools}
+  <button class="ib2 lo" id="lo" onclick="logout()" title="${t('signout')}" aria-label="${t('signout')}">${I('logout')}</button></div></header>`;
+ const side=adm?`<aside id="sd"><div class="sh" onclick="A.home()"><i>${I('grad')}</i><b>${esc(iname())}</b></div><nav>${pages.map(item).join('')}</nav>
+  <div class="sf"><button onclick="A.theme()">${themeIc()}<span>${t('theme')}</span></button><button onclick="A.lang()"><b class="tx">${lang==='ar'?'EN':'ع'}</b><span>${lang==='ar'?'English':'العربية'}</span></button><button onclick="A.viewSite()">${I('globe')}<span>${t('view_site')}</span></button><button onclick="logout()">${I('logout')}<span>${t('signout')}</span></button></div></aside><div class="ov" onclick="A.drawer(0)"></div>`:'';
+ const bn=adm?'':`<nav class="bn">${pages.map(p=>`<a class="${p===S.page?'on':''}" style="--ac:${ACC[p]||'#0f766e'}" onclick="A.go('${p}')"><i>${I(NAVI[p])}</i><span>${navLabel(p)}</span></a>`).join('')}</nav>`;
+ app.innerHTML=`<div class="shell ${adm?'adm':'usr'}">${side}<div class="mw">${bar}<main>
+  ${isIOS&&!lsg('iosx')?`<div class="card row" style="justify-content:space-between"><span>${t('ios_hint')}</span><button class="ib" onclick="lss('iosx',1);this.parentNode.remove()">${I('x')}</button></div>`:''}
+  <div id="pg" class="stg">${pageHTML()}</div></main></div>${bn}</div>`;
+ afterRender();
 }
 const P={dashboard:()=>S.user.role==='teacher'?dashT():pgDash(),attendance:pgAtt,reports:pgRep,settings:pgSet,portal:pgPortal,site:pgSite};
 const pageHTML=()=>P[S.page]?P[S.page]():listView(S.page);
-A.go=p=>{S.page=p;render()};
-A.lang=()=>{lang=lang==='ar'?'en':'ar';lss('lang',lang);render()};
-A.filter=q=>document.querySelectorAll('#tb tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q.toLowerCase())?'':'none');
-const rerender=()=>{$('#pg').innerHTML=pageHTML()};
+const rerender=()=>{$('#pg').innerHTML=pageHTML();afterRender()};
 
 /* ===== القوائم العامة (CRUD) ===== */
 const XC={
- students:['remaining',r=>fmt(bal(r.id).rem)+' '+ST.currency,'admin'],
- groups:['students_count',r=>DB.enrollments.filter(e=>e.group_id===r.id).length],
- grades:['percent',r=>Math.round(r.score/(r.max||100)*100)+'%']};
+ students:[['remaining',r=>fmt(bal(r.id).rem)+' '+ST.currency,'admin'],['e_groups',r=>DB.enrollments.filter(e=>e.student_id===r.id).map(e=>nm('groups',e.group_id)).join('، ')]],
+ groups:[['students_count',r=>DB.enrollments.filter(e=>e.group_id===r.id).length]],
+ grades:[['percent',r=>Math.round(r.score/(r.max||100)*100)+'%']]};
 function cell(f,r){
  const v=val(r,f);
  if(f.ty.startsWith('ref'))return esc(nm(f.ty.split(':')[1],v));
@@ -444,17 +646,37 @@ function cell(f,r){
 }
 function listView(tb){
  const cols=fields(tb).filter(f=>f.ty!=='area'&&f.ty!=='password');
- const rows=scope(tb),w=canW(tb);
- const xc=XC[tb]&&(!XC[tb][2]||XC[tb][2]===S.user.role)?XC[tb]:null;
- const head=cols.map(f=>`<th>${flabel(f)}</th>`).join('')+(xc?`<th>${t(xc[0])}</th>`:'')+'<th></th>';
- const body=rows.map(r=>`<tr>${cols.map(f=>`<td>${cell(f,r)}</td>`).join('')}${xc?`<td>${esc(xc[1](r))}</td>`:''}<td>
-  ${tb==='payments'?`<button class="ib" title="${t('receipt')}" onclick="A.receipt('${r.id}')">🖨️</button>`:''}
-  ${tb==='enrollments'?`<button class="ib" title="${t('certificate')}" onclick="A.cert('${r.id}')">🎓</button>`:''}
-  ${tb==='leads'?`<button class="ib" title="${t('whatsapp')}" onclick="A.leadWa('${r.id}')">💬</button>${r.status!=='enrolled'?`<button class="ib" title="${t('to_student')}" onclick="A.lead2s('${r.id}')">🧑‍🎓</button>`:''}`:''}
-  ${w?`<button class="ib" onclick="A.form('${tb}','${r.id}')">✏️</button><button class="ib" onclick="A.del('${tb}','${r.id}')">🗑️</button>`:''}</td></tr>`).join('');
- return card(`<div class="top"><input dir="auto" style="max-width:260px" placeholder="${t('search')}" oninput="A.filter(this.value)">${w?`<button class="btn" onclick="A.form('${tb}')">+ ${t('add')}</button>`:''}</div>
+ const rows=scope(tb),w=canW(tb),u=S.user;
+ const xcs=(XC[tb]||[]).filter(x=>!x[2]||x[2]===u.role);
+ const head=cols.map(f=>`<th>${flabel(f)}</th>`).join('')+xcs.map(x=>`<th>${t(x[0])}</th>`).join('')+'<th></th>';
+ const act=r=>[
+  tb==='payments'?`<button class="ib" title="${t('receipt')}" onclick="A.receipt('${r.id}')">${I('print')}</button>`:'',
+  tb==='students'&&u.role==='admin'?`<button class="ib" title="${t('enroll')}" onclick="A.enr('${r.id}')">${I('userplus')}</button>`:'',
+  tb==='leads'?`<button class="ib" title="${t('whatsapp')}" onclick="A.leadWa('${r.id}')">${I('msg')}</button>${r.status!=='enrolled'?`<button class="ib" title="${t('to_student')}" onclick="A.lead2s('${r.id}')">${I('userplus')}</button>`:''}`:'',
+  tb==='groups'&&u.role==='teacher'?`<button class="ib" title="${t('go_att')}" onclick="S.ag='${r.id}';A.go('attendance')">${I('check')}</button>`:'',
+  w?`<button class="ib" aria-label="${t('edit')}" onclick="A.form('${tb}','${r.id}')">${I('edit')}</button><button class="ib dl" aria-label="${t('delete')}" onclick="A.del('${tb}','${r.id}')">${I('trash')}</button>`:''].join('');
+ const body=rows.map(r=>`<tr>${cols.map(f=>`<td>${cell(f,r)}</td>`).join('')}${xcs.map(x=>`<td>${esc(x[1](r))}</td>`).join('')}<td class="ac">${act(r)}</td></tr>`).join('');
+ return card(`<div class="top"><input dir="auto" style="max-width:260px" placeholder="${t('search')}" oninput="A.filter(this.value)">${w?`<button class="btn" onclick="A.form('${tb}')">${I('plus')} ${t('add')}</button>`:''}</div>
  <div class="tw"><table><thead><tr>${head}</tr></thead><tbody id="tb">${body||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
 }
+/* تسجيل الطالب بالدورات (داخل صفحة الطلاب) */
+A.enr=sid=>{
+ const s=DB.students.find(x=>x.id===sid);if(!s)return;
+ const es=DB.enrollments.filter(e=>e.student_id===sid);
+ modal(`<h3>${esc(s.name)} — ${t('e_enrollments')}</h3><br>
+ ${es.map(e=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;padding:8px 0;border-bottom:1px solid var(--b)"><span>${esc(nm('groups',e.group_id))}${+e.discount?` <small style="color:var(--m)">(−${fmt(e.discount)})</small>`:''}</span><button class="ib dl" onclick="A.delEnr('${e.id}','${sid}')">${I('trash')}</button></div>`).join('')||`<p style="color:var(--m)">${t('no_data')}</p>`}
+ <br><div class="fg"><label>${t('f_group_id')}</label><select id="en_g"><option value="">—</option>${DB.groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('')}</select></div>
+ <div class="fg"><label>${t('f_discount')}</label><input id="en_d" type="number" value="0"></div>
+ <div class="row" style="justify-content:flex-end"><button class="btn s" onclick="A.close()">${t('cancel')}</button><button class="btn" onclick="A.addEnr('${sid}')">${t('add')}</button></div>`);
+};
+A.addEnr=async sid=>{
+ const g=$('#en_g').value;if(!g)return toast(t('required'),1);
+ try{await api.save('enrollments',{id:uid(),student_id:sid,group_id:g,discount:+$('#en_d').value||0,date:today(),extra:{}});toast(t('saved'));A.enr(sid);rerender()}catch(e){toast(e.message||String(e),1)}
+};
+A.delEnr=async(id,sid)=>{
+ if(!confirm(t('confirm_del')))return;
+ try{await api.del('enrollments',id);A.enr(sid);rerender()}catch(e){toast(e.message||String(e),1)}
+};
 A.form=(tb,id)=>{
  const r=id?DB[tb].find(x=>x.id===id):{};
  const inputs=fields(tb).filter(f=>!(f.k==='password'&&id)).map(f=>{
@@ -472,8 +694,8 @@ A.form=(tb,id)=>{
  try{const d=JSON.parse(lsg(dk)||'null');if(d)for(const k in d){const el=$('#i_'+k);if(el)el.value=d[k]}}catch(e){}
  $('#md').addEventListener('input',()=>{const d={};fields(tb).forEach(f=>{if(f.k==='password')return;const el=$('#i_'+f.k);if(el)d[f.k]=el.value});lss(dk,JSON.stringify(d))});
 };
-function modal(h){A.close();const m=document.createElement('div');m.className='modal';m.id='md';m.innerHTML=`<div class="mb">${h}</div>`;document.body.appendChild(m)}
-A.close=()=>{const m=$('#md');if(m)m.remove()};
+function modal(h){rmModal();const m=document.createElement('div');m.className='modal';m.id='md';m.innerHTML=`<div class="mb">${h}</div>`;m.addEventListener('pointerdown',e=>{if(e.target===m)A.close()});document.body.appendChild(m);if(!S.mh){history.pushState({...(history.state||{}),m:1,i:hi()+1},'');S.mh=true}}
+A.close=()=>{rmModal();if(S.mh){S.mh=false;S.skip=1;history.back()}};
 A.save=async(tb,id)=>{
  const old=id?DB[tb].find(x=>x.id===id):null;
  const row={id:id||uid()},ex={...(old?.extra||{})};
@@ -519,12 +741,6 @@ A.receipt=id=>{
  <p><span>${t('f_method')}</span><b>${p.method?t('o_'+p.method):''}</b></p><p><span>${t('remaining')}</span><b>${fmt(b.rem)} ${esc(ST.currency)}</b></p>
  <div class="sig"><span>${t('signature')}: ..........</span></div></div>`);
 };
-A.cert=id=>{
- const e=DB.enrollments.find(x=>x.id===id),g=DB.groups.find(x=>x.id===e.group_id)||{},c=DB.courses.find(x=>x.id===g.course_id)||{};
- pdoc(`<div class="cert"><h3>${esc(iname())}</h3><h1>${t('cert_title')}</h1><p>${t('cert_text')}</p><h2>${esc(nm('students',e.student_id))}</h2>
- <p>${t('cert_text2')}</p><h2>${esc(c.name||g.name||'')}</h2><p>${today()}</p><div class="sig"><span>${t('signature')}</span><span>${esc(iname())}</span></div></div>`);
-};
-
 /* ===== الحضور ===== */
 function pgAtt(){
  const gs=scope('groups');if(!gs.length)return card(t('no_data'));
@@ -551,58 +767,79 @@ A.saveAtt=async()=>{
  try{await api.saveMany('attendance',rows);toast(t('saved'));rerender()}catch(e){toast(e.message,1)}
 };
 
-/* ===== الرئيسية ===== */
+/* ===== الرئيسية (لكل دور واجهة) ===== */
+const greet=()=>`${t('hello')} ${esc((String(S.user.name||'').replace(/^(أ|م|د|Mr|Ms|Mrs|Dr)\.?\s+/i,'').trim().split(' ')[0])||'')}`;
+const dstr=()=>new Date().toLocaleDateString(lang==='ar'?'ar-IQ-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+const banner=sub=>`<div class="gb"><div><h1>${greet()} 👋</h1><p>${sub||dstr()}</p></div><div class="fl">${I('grad')}</div></div>`;
+const kpi=(ic,lab,n,ac,suf,pg)=>`<div class="kp" style="--ac:${ac}" ${pg?`onclick="A.go('${pg}')"`:''}><i>${I(ic)}</i><small>${lab}</small><b data-count="${Math.round(n)}">${fmt(n)}</b>${suf?`<em>${esc(suf)}</em>`:''}</div>`;
 function pgDash(){
- const W=ST.widgets,m=months(1)[0];
- const inc=sum(DB.payments,m),exp=sum(DB.expenses,m)+sum(DB.teacher_pay,m);
- const debt=DB.students.reduce((a,s)=>a+Math.max(0,bal(s.id).rem),0),cur=' '+ST.currency;
- let h='';
- if(W.kpi)h+=`<div class="grid">${[['🎓',t('e_students'),DB.students.filter(s=>s.status!=='inactive').length],['👥',t('active_groups'),DB.groups.length],['💰',t('income_month'),fmt(inc)+cur],['🧾',t('expense_month'),fmt(exp)+cur],['📈',t('net'),fmt(inc-exp)+cur],['⏳',t('debts'),fmt(debt)+cur],['📥',t('e_leads'),newLeads()]].map(k=>`<div class="card kpi"><small>${k[0]} ${k[1]}</small><b>${k[2]}</b></div>`).join('')}</div>`;
- if(W.chart){
-  const ms=months(6),d=ms.map(x=>[sum(DB.payments,x),sum(DB.expenses,x)+sum(DB.teacher_pay,x)]),mx=Math.max(1,...d.flat());
-  h+=card(`<h3>${t('monthly')}</h3><p style="font-size:12px;color:var(--m)"><span style="color:var(--p)">■</span> ${t('income')} &nbsp; <span style="color:#f59e0b">■</span> ${t('expenses')}</p>
+ const m=months(1)[0],cur=' '+ST.currency;
+ const inc=sum(DB.payments,m),exp=sum(DB.expenses,m);
+ const debt=DB.students.reduce((a,s)=>a+Math.max(0,bal(s.id).rem),0);
+ let h=banner();
+ h+=`<div class="grid kg stg">${[
+  kpi('users',t('e_students'),DB.students.length,ACC.students,'','students'),
+  kpi('layers',t('active_groups'),DB.groups.length,ACC.groups,'','groups'),
+  kpi('wallet',t('income_month'),inc,ACC.payments,ST.currency,'payments'),
+  kpi('receipt',t('expense_month'),exp,ACC.expenses,ST.currency,'expenses'),
+  kpi('chart',t('net'),inc-exp,ACC.reports,ST.currency,'reports'),
+  kpi('clock',t('debts'),debt,'#f59e0b',ST.currency,'reports'),
+  kpi('inbox',t('e_leads'),newLeads(),ACC.leads,'','leads')].join('')}</div>
+ <div class="qa"><button style="--ac:${ACC.students}" onclick="A.form('students')">${I('userplus')} ${t('q_student')}</button><button style="--ac:${ACC.payments}" onclick="A.form('payments')">${I('wallet')} ${t('q_payment')}</button><button style="--ac:${ACC.leads}" onclick="A.go('leads')">${I('inbox')} ${t('e_leads')}</button></div>`;
+ const ms=months(6),d=ms.map(x=>[sum(DB.payments,x),sum(DB.expenses,x)]),mx=Math.max(1,...d.flat());
+ h+=card(`<h3>${t('monthly')}</h3><p style="font-size:12px;color:var(--m)"><span style="color:var(--p)">■</span> ${t('income')} &nbsp; <span style="color:#f59e0b">■</span> ${t('expenses')}</p>
   <div class="ch">${ms.map((x,i)=>`<div class="col"><div class="bars"><i title="${fmt(d[i][0])}" style="height:${d[i][0]/mx*100}%;background:var(--p)"></i><i title="${fmt(d[i][1])}" style="height:${d[i][1]/mx*100}%;background:#f59e0b"></i></div><small>${x.slice(5)}</small></div>`).join('')}</div>`);
- }
- if(W.recent){
-  const r=[...DB.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
-  h+=card(`<h3>${t('recent_payments')}</h3><div class="tw"><table><tbody>${r.map(p=>`<tr><td>${esc(nm('students',p.student_id))}</td><td>${fmt(p.amount)}${cur}</td><td>${esc(p.date)}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
- }
- if(W.debtors){
-  const r=DB.students.map(s=>({s,b:bal(s.id)})).filter(x=>x.b.rem>0).sort((a,b)=>b.b.rem-a.b.rem).slice(0,5);
-  h+=card(`<h3>${t('debtors')}</h3><div class="tw"><table><tbody>${r.map(x=>`<tr><td>${esc(x.s.name)}</td><td>${fmt(x.b.rem)}${cur}</td><td>${wa(x.s,x.b.rem)?`<a class="btn" target="_blank" href="${wa(x.s,x.b.rem)}">${t('whatsapp')}</a>`:''}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
- }
- return h||card(t('no_data'));
+ const r=[...DB.payments].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+ h+=card(`<h3>${t('recent_payments')}</h3><div class="tw"><table><tbody>${r.map(p=>`<tr><td>${esc(nm('students',p.student_id))}</td><td>${fmt(p.amount)}${cur}</td><td>${esc(p.date)}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
+ const dr=DB.students.map(s=>({s,b:bal(s.id)})).filter(x=>x.b.rem>0).sort((a,b)=>b.b.rem-a.b.rem).slice(0,5);
+ h+=card(`<h3>${t('debtors')}</h3><div class="tw"><table><tbody>${dr.map(x=>`<tr><td>${esc(x.s.name)}</td><td>${fmt(x.b.rem)}${cur}</td><td>${wa(x.s,x.b.rem)?`<a class="btn" target="_blank" rel="noopener" href="${wa(x.s,x.b.rem)}">${I('msg')} ${t('whatsapp')}</a>`:''}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
+ return h;
+}
+/* المدرس: دروس اليوم ثم مجموعاته مرتبة حسب الدورة */
+const isToday=g=>DAYS[new Date().getDay()].some(d=>(g.days||'').toLowerCase().includes(d.toLowerCase()));
+function grpCard(g){
+ const n=DB.enrollments.filter(e=>e.group_id===g.id).length;
+ return `<div class="gc"><div><b>${esc(g.name)}</b><small>${esc(nm('courses',g.course_id))}</small><div class="lp-ch" style="margin-top:6px">${g.days?`<span class="lp-chip">${esc(g.days)}</span>`:''}${g.time?`<span class="lp-chip">${esc(g.time)}</span>`:''}${g.room?`<span class="lp-chip">${t('f_room')} ${esc(g.room)}</span>`:''}<span class="lp-chip">${n} ${t('e_students')}</span></div></div>
+ <button class="btn" onclick="S.ag='${g.id}';A.go('attendance')">${I('check')} ${t('go_att')}</button></div>`;
 }
 function dashT(){
- const gs=scope('groups');
- return `<div class="grid"><div class="card kpi"><small>👥 ${t('my_groups')}</small><b>${gs.length}</b></div><div class="card kpi"><small>🎓 ${t('my_students')}</small><b>${scope('students').length}</b></div></div>`+
- card(`<div class="tw"><table><thead><tr><th>${t('f_name')}</th><th>${t('f_course_id')}</th><th>${t('f_days')}</th><th>${t('f_time')}</th><th>${t('f_room')}</th><th></th></tr></thead><tbody>${gs.map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(nm('courses',g.course_id))}</td><td>${esc(g.days)}</td><td>${esc(g.time)}</td><td>${esc(g.room)}</td><td><button class="btn" onclick="S.ag='${g.id}';A.go('attendance')">${t('go_att')}</button></td></tr>`).join('')}</tbody></table></div>`);
+ const gs=scope('groups'),byT=(a,b)=>(a.time||'').localeCompare(b.time||'');
+ const td=gs.filter(isToday).sort(byT),byC={};
+ gs.forEach(g=>{const k=g.course_id||'-';(byC[k]=byC[k]||[]).push(g)});
+ let h=banner();
+ h+=`<div class="grid kg stg">${kpi('layers',t('my_groups'),gs.length,ACC.groups)}${kpi('users',t('my_students'),scope('students').length,ACC.students)}${kpi('clock',t('today'),td.length,'#f59e0b')}</div>`;
+ h+=card(`<h3>${t('today')}</h3>${td.length?td.map(grpCard).join(''):`<p class="mut">${t('no_today')}</p>`}`);
+ h+=Object.keys(byC).map(k=>card(`<h3>${esc(k==='-'?t('my_groups'):nm('courses',k))}</h3>${byC[k].sort(byT).map(grpCard).join('')}`)).join('');
+ return h;
 }
-
-/* ===== بوابة الطالب ===== */
+/* الطالب */
 function pgPortal(){
- const s=DB.students.find(x=>x.id===S.user.student_id);if(!s)return card(t('no_data'));
- const b=bal(s.id),cur=' '+ST.currency,att=DB.attendance.filter(a=>a.student_id===s.id);
- const cnt=o=>att.filter(a=>a.status===o).length;
- return `<div class="grid">${[[t('total'),b.owed],[t('paid'),b.paid],[t('remaining'),b.rem]].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${fmt(k[1])}${cur}</b></div>`).join('')}</div>`+
- card(`<h3>${t('my_groups')}</h3><div class="tw"><table><tbody>${scope('groups').map(g=>`<tr><td>${esc(g.name)}</td><td>${esc(nm('courses',g.course_id))}</td><td>${esc(nm('teachers',g.teacher_id))}</td><td>${esc(g.days)} ${esc(g.time)}</td></tr>`).join('')}</tbody></table></div>`)+
- card(`<h3>${t('attendance_summary')}</h3><p>${['present','late','absent','excused'].map(o=>`${t('o_'+o)}: <b>${cnt(o)}</b>`).join(' &nbsp;·&nbsp; ')}</p>`)+
- card(`<h3>${t('e_grades')}</h3><div class="tw"><table><tbody>${scope('grades').map(g=>`<tr><td>${esc(g.exam)}</td><td>${esc(nm('groups',g.group_id))}</td><td>${g.score}/${g.max||100}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
+ const s=DB.students.find(x=>x.id===S.user.student_id);if(!s)return banner()+card(t('no_data'));
+ const b=bal(s.id),att=DB.attendance.filter(a=>a.student_id===s.id);
+ const pr=att.filter(a=>a.status==='present'||a.status==='late').length,rate=att.length?Math.round(pr/att.length*100):0;
+ const pct=b.owed>0?Math.min(100,Math.round(b.paid/b.owed*100)):0,cur=ST.currency;
+ const gs=scope('groups'),gr=scope('grades').slice(0,5);
+ return banner()+
+ `<div class="grid kg stg">${kpi('wallet',t('paid'),b.paid,ACC.payments,cur)}${kpi('receipt',t('total'),b.owed,ACC.expenses,cur)}${kpi('clock',t('remaining'),b.rem,'#f59e0b',cur)}</div>`+
+ card(`<h3>${t('finance')}</h3><div class="pb"><i style="width:${pct}%"></i></div><p class="mut" style="margin:8px 0 0">${pct}%</p>`)+
+ card(`<div class="row" style="gap:18px;flex-wrap:nowrap"><div class="ring" style="--v:${rate}"><b>${rate}%</b></div><div><h3>${t('att_rate')}</h3><p class="mut" style="margin:4px 0 0">${['present','late','absent','excused'].map(o=>`${t('o_'+o)}: <b>${att.filter(a=>a.status===o).length}</b>`).join(' · ')}</p></div></div>`)+
+ card(`<h3>${t('my_groups')}</h3>${gs.map(g=>`<div class="gc"><div><b>${esc(g.name)}</b><small>${esc(nm('courses',g.course_id))} · ${esc(nm('teachers',g.teacher_id))}</small></div><div class="lp-ch">${g.days?`<span class="lp-chip">${esc(g.days)}</span>`:''}${g.time?`<span class="lp-chip">${esc(g.time)}</span>`:''}</div></div>`).join('')||`<p class="mut">${t('no_data')}</p>`}`)+
+ card(`<h3>${t('latest_grades')}</h3>${gr.map(g=>`<div class="gc"><div><b>${esc(g.exam)}</b><small>${esc(nm('groups',g.group_id))}</small></div><b style="color:var(--p)">${g.score}/${g.max||100}</b></div>`).join('')||`<p class="mut">${t('no_data')}</p>`}`);
 }
 
 /* ===== التقارير ===== */
 A.csv=k=>{
- const rows=S.csv[k];const txt='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const rows=S.csv[k];const txt='﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=k+'.csv';a.click();
 };
 function pgRep(){
  const cur=' '+ST.currency,ms=months(12).reverse();
- const mrows=ms.map(m=>{const i=sum(DB.payments,m),e=sum(DB.expenses,m),p=sum(DB.teacher_pay,m);return [m,i,e,p,i-e-p]});
+ const mrows=ms.map(m=>{const i=sum(DB.payments,m),e=sum(DB.expenses,m);return [m,i,e,i-e]});
  const drows=DB.students.map(s=>({s,b:bal(s.id)})).filter(x=>x.b.rem>0).sort((a,b)=>b.b.rem-a.b.rem);
- S.csv.monthly=[[t('month'),t('income'),t('expenses'),t('e_teacher_pay'),t('net')],...mrows];
- S.csv.debtors=[[t('f_name'),t('f_phone'),t('total'),t('paid'),t('remaining')],...drows.map(x=>[x.s.name,x.s.parent_phone||x.s.phone,x.b.owed,x.b.paid,x.b.rem])];
- return card(`<div class="top"><h3>${t('monthly')}</h3><button class="btn s" onclick="A.csv('monthly')">${t('export_csv')}</button></div><div class="tw"><table><thead><tr><th>${t('month')}</th><th>${t('income')}</th><th>${t('expenses')}</th><th>${t('e_teacher_pay')}</th><th>${t('net')}</th></tr></thead><tbody>${mrows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${fmt(r[3])}</td><td><b>${fmt(r[4])}</b></td></tr>`).join('')}</tbody></table></div>`)+
- card(`<div class="top"><h3>${t('debtors')}</h3><button class="btn s" onclick="A.csv('debtors')">${t('export_csv')}</button></div><div class="tw"><table><thead><tr><th>${t('f_name')}</th><th>${t('total')}</th><th>${t('paid')}</th><th>${t('remaining')}</th><th></th></tr></thead><tbody>${drows.map(x=>`<tr><td>${esc(x.s.name)}</td><td>${fmt(x.b.owed)}${cur}</td><td>${fmt(x.b.paid)}${cur}</td><td><b>${fmt(x.b.rem)}${cur}</b></td><td>${wa(x.s,x.b.rem)?`<a class="btn" target="_blank" href="${wa(x.s,x.b.rem)}">${t('whatsapp')}</a>`:''}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
+ S.csv.monthly=[[t('month'),t('income'),t('expenses'),t('net')],...mrows];
+ S.csv.debtors=[[t('f_name'),t('f_phone'),t('total'),t('paid'),t('remaining')],...drows.map(x=>[x.s.name,x.s.phone,x.b.owed,x.b.paid,x.b.rem])];
+ return card(`<div class="top"><h3>${t('monthly')}</h3><button class="btn s" onclick="A.csv('monthly')">${t('export_csv')}</button></div><div class="tw"><table><thead><tr><th>${t('month')}</th><th>${t('income')}</th><th>${t('expenses')}</th><th>${t('net')}</th></tr></thead><tbody>${mrows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td><b>${fmt(r[3])}</b></td></tr>`).join('')}</tbody></table></div>`)+
+ card(`<div class="top"><h3>${t('debtors')}</h3><button class="btn s" onclick="A.csv('debtors')">${t('export_csv')}</button></div><div class="tw"><table><thead><tr><th>${t('f_name')}</th><th>${t('total')}</th><th>${t('paid')}</th><th>${t('remaining')}</th><th></th></tr></thead><tbody>${drows.map(x=>`<tr><td>${esc(x.s.name)}</td><td>${fmt(x.b.owed)}${cur}</td><td>${fmt(x.b.paid)}${cur}</td><td><b>${fmt(x.b.rem)}${cur}</b></td><td>${wa(x.s,x.b.rem)?`<a class="btn" target="_blank" rel="noopener" href="${wa(x.s,x.b.rem)}">${I('msg')} ${t('whatsapp')}</a>`:''}</td></tr>`).join('')||`<tr><td>${t('no_data')}</td></tr>`}</tbody></table></div>`);
 }
 
 /* ===== الإعدادات (تحكم المدير بالواجهة) ===== */
@@ -616,7 +853,6 @@ function pgSet(){
  <div class="fg"><label>${t('currency')}</label><input id="s_cur" value="${esc(ST.currency)}"></div><div class="fg"><label>${t('color')}</label><input id="s_col" type="color" value="${esc(ST.color)}"></div></div>
  <div class="fg"><label>${t('wa_msg')}</label><textarea id="s_wa" rows="2">${esc(ST.wa_msg)}</textarea></div>`)+
  `<h3>${t('visibility')}</h3><br><div class="grid">${vis}</div>`+
- card(`<h3>${t('widgets')}</h3>${wd}`)+
  `<div class="row" style="margin-bottom:16px"><button class="btn" onclick="A.saveSet()">${t('save')}</button></div>`+
  card(`<h3>${t('custom_fields')}</h3><div class="tw"><table><tbody>${ex}</tbody></table></div><br>
  <div class="grid"><select id="xt">${EXT.map(tb=>`<option value="${tb}">${navLabel(tb)}</option>`).join('')}</select><input id="xa" placeholder="${t('label_ar')}"><input id="xe" placeholder="${t('label_en')}">
@@ -694,9 +930,9 @@ function landing(){
  const showC=!!(sh.courses&&cs.length),showT=!!(sh.teachers&&ts.length);
  const links=[['about',t('l_about')],...(showC?[['courses',t('l_courses')]]:[]),...(showT?[['teachers',t('l_teachers')]]:[]),...(hasLoc?[['contact',t('l_contact')]]:[])];
  const stats=sh.stats?[[+st.students,'l_st_students'],[+st.courses,'l_st_courses'],[+st.teachers,'l_st_teachers'],[+s.years,'l_st_years']].filter(x=>x[0]>0):[];
- const ico=['📘','💻','🧠','🎨','🔬','🗣️'];
+ const ico=['book','layers','award','grad','teacher','globe'].map(n=>I(n));
  const ini=n=>(String(n||'?').replace(/^(أ|م|د|Mr|Ms|Mrs|Dr)\.?\s+/i,'').trim()[0]||'?');
- const feats=[['🎓','l_f1'],['📜','l_f2'],['💬','l_f3']];
+ const feats=[[I('users'),'l_f1'],[I('award'),'l_f2'],[I('msg'),'l_f3']];
  const sep=lang==='ar'?'، ':', ';
  const credit=sl(s,'credit'),curl=safeUrl(s.credit_url);
  const panel=cs.length
@@ -704,15 +940,15 @@ function landing(){
   :feats.map(f=>`<div class="lp-mi"><span>${f[0]}</span><b>${t(f[1])}</b></div>`).join('');
  return `<div class="lp">
  <nav class="lp-nav"><div class="lp-w">
-  <div class="lp-logo"><i>🎓</i><span>${esc(iname())}</span></div>
+  <div class="lp-logo" onclick="A.top()" style="cursor:pointer"><i>${I('grad')}</i><span>${esc(iname())}</span></div>
   <div class="lp-links" id="lpl">${links.map(l=>`<a onclick="A.sc('${l[0]}')">${l[1]}</a>`).join('')}
-   <a class="lp-mo" onclick="A.theme()">${THI[theme]} ${lang==='ar'?'المظهر':'Theme'}</a><a class="lp-mo" onclick="A.lang()">🌐 ${lang==='ar'?'English':'العربية'}</a></div>
+   <a class="lp-mo" onclick="A.theme()">${themeIc()} ${lang==='ar'?'المظهر':'Theme'}</a><a class="lp-mo" onclick="A.lang()">🌐 ${lang==='ar'?'English':'العربية'}</a></div>
   <div class="row" style="flex-wrap:nowrap">
    <button class="btn s lp-ib" id="inst" onclick="A.install()" ${dip?'':'hidden'}>📲</button>
-   <button class="btn s lp-ib lp-do" onclick="A.theme()">${THI[theme]}</button>
+   <button class="btn s lp-ib lp-do" onclick="A.theme()">${themeIc()}</button>
    <button class="btn s lp-ib lp-do" onclick="A.lang()">${lang==='ar'?'EN':'ع'}</button>
-   <button class="btn" onclick="${S.user?'A.backApp()':'A.toLogin()'}">${S.user?t('l_dash'):t('l_enter')}</button>
-   <button class="btn s lp-ib lp-mb" aria-label="menu" onclick="$('#lpl').classList.toggle('open')">☰</button>
+   <button class="btn" onclick="${S.user?'A.backApp()':'A.toLogin()'}">${S.user?t('l_dash'):t('l_enter')}</button>${S.user?`<button class="btn s lp-ib" onclick="logout()" title="${t('signout')}" aria-label="${t('signout')}">${I('logout')}</button>`:''}
+   <button class="btn s lp-ib lp-mb" aria-label="menu" onclick="$('#lpl').classList.toggle('open')">${I('menu')}</button>
   </div></div></nav>
  <header class="lp-hero"><div class="lp-w lp-hg">
   <div class="rv"><span class="lp-pill">🎓 ${esc(iname())}</span><h1>${esc(sl(s,'hero'))}</h1><p>${esc(sl(s,'sub'))}</p>
@@ -734,9 +970,9 @@ function landing(){
   <div class="lp-tg">${ts.map(x=>`<div class="lp-t rv"><div class="lp-av">${esc(ini(x.name))}</div><b>${esc(x.name)}</b><small>${esc(x.specialty||'')}</small></div>`).join('')}</div></section>`:''}
  ${hasLoc?`<section class="lp-w lp-sec" id="contact"><h2 class="lp-h rv">${t('l_loc')}</h2><p class="lp-sb rv"></p>
   <div class="lp-ct"><div class="card rv" style="margin:0">
-   ${addr?`<div class="lp-ci"><div class="lp-ic">📍</div><div><small>${t('l_addr')}</small><b>${esc(addr)}</b></div></div>`:''}
-   ${hrs?`<div class="lp-ci"><div class="lp-ic">🕒</div><div><small>${t('l_hours')}</small><b>${esc(hrs)}</b></div></div>`:''}
-   ${tel?`<div class="lp-ci"><div class="lp-ic">📞</div><div><small>${t('f_phone')}</small><a href="tel:${esc(tel)}" dir="ltr">${esc(s.phone)}</a></div></div>`:''}
+   ${addr?`<div class="lp-ci"><div class="lp-ic">${I('pin')}</div><div><small>${t('l_addr')}</small><b>${esc(addr)}</b></div></div>`:''}
+   ${hrs?`<div class="lp-ci"><div class="lp-ic">${I('clock')}</div><div><small>${t('l_hours')}</small><b>${esc(hrs)}</b></div></div>`:''}
+   ${tel?`<div class="lp-ci"><div class="lp-ic">${I('phone')}</div><div><small>${t('f_phone')}</small><a href="tel:${esc(tel)}" dir="ltr">${esc(s.phone)}</a></div></div>`:''}
   </div><div class="lp-ac rv">
    ${tel?`<a class="lp-btn p" href="tel:${esc(tel)}">📞 ${t('l_call')}</a>`:''}
    ${wl?`<a class="lp-btn o" target="_blank" rel="noopener" href="${esc(wl)}">💬 ${t('whatsapp')}</a>`:''}
@@ -744,7 +980,7 @@ function landing(){
    ${mapu?`<a class="lp-btn o" target="_blank" rel="noopener" href="${esc(mapu)}">🗺️ ${t('l_map')}</a>`:''}
   </div></div></section>`:''}
  <section class="lp-w"><div class="lp-cta rv"><h2>${t('l_cta')}</h2><p>${t('l_cta_sub')}</p><button class="lp-btn w" onclick="A.reg()">${t('l_reg')}</button></div></section>
- <footer class="lp-ft"><div class="lp-w"><div class="lp-fr"><div class="lp-logo" style="color:#fff"><i>🎓</i><span>${esc(iname())}</span></div>
+ <footer class="lp-ft"><div class="lp-w"><div class="lp-fr"><div class="lp-logo" style="color:#fff"><i>${I('grad')}</i><span>${esc(iname())}</span></div>
   <div class="row" style="gap:16px">${tel?`<a href="tel:${esc(tel)}" dir="ltr">${esc(s.phone)}</a>`:''}${ig?`<a target="_blank" rel="noopener" href="https://instagram.com/${ig}">@${ig}</a>`:''}</div></div>
   <div class="lp-fb"><span>© ${new Date().getFullYear()} ${esc(iname())} · ${t('l_rights')}</span>${credit?(curl?`<a target="_blank" rel="noopener" href="${esc(curl)}">${esc(credit)}</a>`:`<span>${esc(credit)}</span>`):''}</div></div></footer>
  ${wl?`<a class="lp-fab" target="_blank" rel="noopener" href="${esc(wl)}" aria-label="WhatsApp">💬</a>`:''}
@@ -759,10 +995,6 @@ function initLanding(){
  els.forEach(e=>io.observe(e));
 }
 A.sc=id=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});const l=$('#lpl');if(l)l.classList.remove('open')};
-A.toLogin=()=>{S.view='login';render();scrollTo(0,0)};
-A.toLanding=()=>{S.view='landing';render();scrollTo(0,0)};
-A.viewSite=()=>{S.view='landing';render();scrollTo(0,0)};
-A.backApp=()=>{S.view='app';render();scrollTo(0,0)};
 
 /* ===== نموذج التسجيل (للزائر) ===== */
 A.reg=cid=>{
